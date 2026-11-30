@@ -73,6 +73,7 @@ export function LabHub({
                 <button
                   type="button"
                   onClick={onClearProgress}
+                  aria-label="Limpar progresso guardado localmente no dispositivo"
                   className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-800 dark:hover:text-rose-300 hover:border-rose-200 dark:hover:border-rose-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -185,6 +186,7 @@ export function LabHub({
                     <button
                       type="button"
                       onClick={() => onSelectStation(station.id)}
+                      aria-label={`Entrar na Estação ${station.number}: ${station.title}`}
                       className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400"
                     >
                       <span>Entrar na estação</span>
