@@ -139,7 +139,7 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                 Privacidade desde a conceção
               </h3>
               <p className="text-xs sm:text-sm text-emerald-900 dark:text-emerald-300 mt-0.5">
-                Esta aplicação funciona integralmente no teu navegador, sem ligação à Internet, sem recolha de dados pessoais e sem envio de informações. O progresso anónimo fica guardado apenas localmente e pode ser apagado a qualquer momento através do botão «Limpar progresso».
+                A Estação 1 funciona integralmente no teu navegador, sem ligação à Internet, sem recolha de dados pessoais e sem envio de informações. O progresso anónimo fica guardado apenas localmente e pode ser apagado a qualquer momento através do botão «Limpar progresso».
               </p>
             </div>
           </section>

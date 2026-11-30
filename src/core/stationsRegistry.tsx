@@ -1,6 +1,7 @@
 import type { StationDefinition } from './types';
 import { FlashCardsStation } from '../stations/flashcards/FlashCardsStation';
 import { SecretariaStation } from '../stations/secretaria/SecretariaStation';
+import { DetetiveStation } from '../stations/detetive/DetetiveStation';
 
 /**
  * Registo central de estações do Laboratório de Informática.
@@ -49,11 +50,30 @@ export const stationsRegistry: StationDefinition[] = [
     component: SecretariaStation,
   },
   {
-    id: 'estacao-3-passwords',
+    id: 'estacao-3-detetive',
     number: 3,
+    title: 'O Detetive Digital — Investiga, Questiona e Protege',
+    shortTitle: 'O Detetive Digital',
+    subtitle: 'Estação 3 — O Detetive Digital',
+    description:
+      'Tutoria socrática interativa por voz, texto e partilha de ecrã para alunos, professores e pessoal não docente investigarem riscos e protegerem-se autonomamente.',
+    methodology: 'Tutoria socrática adaptativa',
+    estimatedTime: '10 a 20 min',
+    status: 'active',
+    topics: [
+      'Ciber-higiene escolar',
+      'Engenharia social',
+      'Proteção de dados',
+      'Pensamento crítico',
+    ],
+    component: DetetiveStation,
+  },
+  {
+    id: 'estacao-3-passwords',
+    number: 4,
     title: 'Oficina de Palavras-Passe e MFA',
     shortTitle: 'Oficina de Acessos',
-    subtitle: 'Estação 3 — Construção de Credenciais Seguras',
+    subtitle: 'Estação 4 — Construção de Credenciais Seguras',
     description:
       'Experiências interativas para avaliar a robustez de frases-passe fictícias e compreender o papel da autenticação multifator.',
     methodology: 'Experimentação interativa',
@@ -63,10 +83,10 @@ export const stationsRegistry: StationDefinition[] = [
   },
   {
     id: 'estacao-4-privacidade',
-    number: 4,
+    number: 5,
     title: 'Auditoria de Privacidade Escolar',
     shortTitle: 'Auditoria de Privacidade',
-    subtitle: 'Estação 4 — Proteção de Dados e Imagem',
+    subtitle: 'Estação 5 — Proteção de Dados e Imagem',
     description:
       'Desafios de decisão sobre partilha de fotografias, permissões de aplicações móveis e proteção de documentos da turma.',
     methodology: 'Cenários de decisão',

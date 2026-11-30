@@ -204,11 +204,11 @@ export function LabHub({
           <div className="flex items-center gap-2.5 text-slate-900 dark:text-slate-50">
             <BookOpen className="w-5 h-5 text-sky-700 dark:text-sky-400" aria-hidden="true" />
             <h2 className="text-lg font-display font-bold">
-              Recordação ativa e repetição orientada
+              Aprendizagem ativa, prática e reflexiva
             </h2>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Em vez de leitura passiva, as cartas convidam o formando a analisar cenários concretos do contexto escolar, formular uma resposta mental e autoavaliar o seu grau de confiança para reforçar os pontos com mais dúvidas.
+            Em vez de leitura passiva, cada atividade desafia alunos, professores e pessoal não docente a analisar situações concretas do dia a dia escolar, identificar riscos, questionar decisões e consolidar boas práticas de ciber-higiene com autonomia.
           </p>
         </div>
 
@@ -219,11 +219,11 @@ export function LabHub({
           <div className="flex items-center gap-2.5 text-slate-900 dark:text-slate-50">
             <Lock className="w-5 h-5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             <h2 className="text-lg font-display font-bold">
-              Execução 100% local e privada
+              Privacidade e funcionamento transparente
             </h2>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Todo o conteúdo e lógica funcionam diretamente no navegador, sem necessidade de ligação à Internet, sem registo de utilizadores, sem modelos de IA externos e sem recolha de dados pessoais.
+            Sem registo de utilizadores nem recolha de dados pessoais. O progresso fica guardado apenas no dispositivo, e as funcionalidades interativas de voz ou tutoria comunicam de forma segura sem armazenamento permanente de gravações, imagens ou conversas.
           </p>
           <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 pt-1">
             <MonitorCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />

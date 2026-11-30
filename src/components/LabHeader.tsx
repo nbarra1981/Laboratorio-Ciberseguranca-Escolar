@@ -21,11 +21,11 @@ export function LabHeader({
     <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800 transition-colors">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 min-h-14 py-2 sm:py-0 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Zone 1: Brand Title */}
-        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink sm:shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink lg:shrink-0">
           <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-sky-700 dark:bg-sky-600 text-white flex items-center justify-center shrink-0">
             <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
           </div>
-          <span className="font-display font-bold text-xs sm:text-base lg:text-lg leading-tight tracking-tight text-slate-900 dark:text-slate-50 sm:whitespace-nowrap">
+          <span className="font-display font-bold text-xs sm:text-base lg:text-lg leading-tight tracking-tight text-slate-900 dark:text-slate-50 lg:whitespace-nowrap">
             Laboratório de Cibersegurança Escolar
           </span>
         </div>
@@ -40,7 +40,7 @@ export function LabHeader({
         ) : (
           <nav
             aria-label="Navegação principal"
-            className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
+            className="hidden lg:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
           >
             <a
               href="#estacoes"

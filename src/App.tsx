@@ -92,9 +92,29 @@ export default function App() {
       </main>
 
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <span>Laboratório de Informática · Literacia Digital e Cibersegurança nas Escolas</span>
-          <span>Funcionamento local no navegador · Sem recolha de dados pessoais</span>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 text-center sm:text-left">
+          <span>
+            Imaginado por:{' '}
+            <a
+              href="https://nelsonbarra.pt/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 underline-offset-4 hover:underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-xs"
+            >
+              Nelson Garcia Barra
+            </a>
+          </span>
+          <span className="sm:text-right">
+            Gerado por:{' '}
+            <a
+              href="https://aistudio.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 underline-offset-4 hover:underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-xs"
+            >
+              Google AI Studio
+            </a>
+          </span>
         </div>
       </footer>
 
