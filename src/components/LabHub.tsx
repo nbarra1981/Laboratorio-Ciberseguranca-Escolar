@@ -6,21 +6,20 @@ import {
   Lock,
   MonitorCheck,
   ShieldCheck,
+  Target,
   Trash2,
+  Users,
 } from 'lucide-react';
 import { stationsRegistry } from '../core/stationsRegistry';
 import type { StationId } from '../core/types';
-import { FLASHCARDS_DECK } from '../stations/flashcards/data/flashcardsData';
 
 interface LabHubProps {
-  masteredCount: number;
   hasSavedProgress: boolean;
   onSelectStation: (stationId: StationId) => void;
   onClearProgress: () => void;
 }
 
 export function LabHub({
-  masteredCount,
   hasSavedProgress,
   onSelectStation,
   onClearProgress,
@@ -39,39 +38,48 @@ export function LabHub({
               Ambiente Educativo Modular · Segurança Digital Escolar
             </p>
             <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-slate-50 leading-tight text-balance">
-              Laboratório de Informática
+              Laboratório de Cibersegurança
             </h1>
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Espaço interativo de aprendizagem prática para consolidar competências fundamentais de literacia digital e cibersegurança nas escolas. Cada estação propõe uma atividade focada em situações reais do dia a dia escolar.
+              Espaço interativo de aprendizagem prática dedicado à literacia digital e à proteção da informação em contexto escolar. Através de estações autónomas e temáticas, transforma desafios reais do quotidiano da escola em experiências práticas de descoberta e prevenção.
             </p>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onSelectStation('estacao-1-flashcards')}
-                className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm sm:text-base font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
-              >
-                <span>Abrir Estação 1 — FlashCards</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+          <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 p-4 space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-sky-800 dark:text-sky-400">
+                  <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Público-alvo</span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <strong>Alunos, professores e pessoal não docente</strong>, com atividades adaptadas às responsabilidades digitais de cada elemento da comunidade educativa.
+                </p>
+              </div>
 
-              {hasSavedProgress && (
+              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 p-4 space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-400">
+                  <Target className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Objetivo principal</span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  Capacitar a escola para <strong>reconhecer ameaças, proteger dados e adotar boas práticas de ciber-higiene</strong> com pensamento crítico e autonomia.
+                </p>
+              </div>
+            </div>
+
+            {hasSavedProgress && (
+              <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={onClearProgress}
-                  className="inline-flex items-center gap-2 min-h-[48px] px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-800 dark:hover:text-rose-300 hover:border-rose-200 dark:hover:border-rose-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-800 dark:hover:text-rose-300 hover:border-rose-200 dark:hover:border-rose-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                   <span>Limpar progresso</span>
                 </button>
-              )}
-            </div>
-
-            <p className="text-xs font-mono font-medium text-slate-600 dark:text-slate-300 tabular-nums">
-              Estação 1 · {masteredCount} / {FLASHCARDS_DECK.length} cartas dominadas
-            </p>
+              </div>
+            )}
           </div>
         </div>
 

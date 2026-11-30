@@ -60,10 +60,6 @@ export default function App() {
   const StationComponent =
     activeStation?.status === 'active' ? activeStation.component : undefined;
 
-  const masteredCount = Object.values(storedRatings).filter(
-    (rating) => rating === 'mastered',
-  ).length;
-
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
       <LabHeader
@@ -83,7 +79,6 @@ export default function App() {
           />
         ) : (
           <LabHub
-            masteredCount={masteredCount}
             hasSavedProgress={Object.keys(storedRatings).length > 0}
             onSelectStation={(id) => setActiveStationId(id)}
             onClearProgress={handleClearHubProgress}
