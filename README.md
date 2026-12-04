@@ -100,9 +100,32 @@ Tutor de inteligência artificial que utiliza o método socrático: **nunca dá 
 
 ---
 
-### Estação 4 — Oficina de Palavras-Passe e MFA *(em preparação)*
+### Estação 4 — A Fortaleza Digital
 
-Experiências interativas para avaliar a robustez de frases-passe fictícias e compreender o papel da autenticação multifator.
+> **Metodologia:** Simulação interativa e desafio prático
+
+Laboratório de palavras-passe fictícias, simulador de autenticação multifator, efeito dominó da reutilização de credenciais e desafio interativo por níveis. Funciona integralmente no dispositivo (sem servidor).
+
+#### Atividades
+
+| Atividade | Descrição |
+|-----------|----------|
+| **Laboratório de Palavras-passe** | Analisa palavras-passe fictícias com avaliação pedagógica passo a passo (comprimento, previsibilidade, sequências, repetições). Inclui gerador de passwords e frases-passe criptograficamente seguras. |
+| **Simulador de MFA** | Explora os três fatores de autenticação (saber, ter, ser) e compara cinco mecanismos de segundo fator quanto à proteção contra phishing. Simula cenários de autenticação com e sem MFA. |
+| **Efeito Dominó** | Demonstra visualmente como a reutilização de uma única palavra-passe pode comprometer múltiplas contas escolares (email, Moodle, Microsoft 365, redes sociais e cloud). |
+| **Desafio da Fortaleza** | Questionário interativo com 33 questões distribuídas por três níveis de dificuldade (Iniciado, Intermédio e Avançado), cobrindo boas práticas de autenticação, gestão de credenciais e proteção de contas. |
+
+#### Gerador de Fichas de Exercícios
+
+A partir do Desafio da Fortaleza, é possível **gerar fichas de exercícios em formato Word (.docx)** para utilização em sala de aula. As fichas são configuráveis:
+
+- Nível de dificuldade (Iniciado, Intermédio, Avançado ou Misto)
+- Número de questões (5 a 30)
+- Inclusão opcional de soluções e justificações
+
+**Temas:** Palavras-passe seguras · Autenticação multifator · Gestores de credenciais · Proteção de contas
+
+---
 
 ### Estação 5 — Auditoria de Privacidade Escolar *(em preparação)*
 
@@ -118,6 +141,7 @@ Desafios de decisão sobre partilha de fotografias, permissões de aplicações 
 | **IA (Estação 3)** | Google Gemini API (texto, visão e TTS) |
 | **Backend** | Servidor Node.js (server.ts) para proxy de API |
 | **Voz** | Web Speech API (entrada) · Gemini TTS (saída) |
+| **Documentos (Estação 4)** | Biblioteca `docx` (geração de fichas .docx no browser) |
 | **Armazenamento** | `localStorage` (progresso, sem base de dados) |
 
 ---
@@ -134,7 +158,8 @@ Desafios de decisão sobre partilha de fotografias, permissões de aplicações 
 │   └── stations/
 │       ├── flashcards/       # Estação 1 (dados, lógica, componentes)
 │       ├── secretaria/       # Estação 2 (dados, lógica, componentes)
-│       └── detetive/         # Estação 3 (IA, lógica, componentes)
+│       ├── detetive/         # Estação 3 (IA, lógica, componentes)
+│       └── fortaleza/        # Estação 4 (dados, lógica, componentes, geração .docx)
 ├── server.ts                # Servidor backend (proxy Gemini API)
 ├── .env.example             # Modelo de variáveis de ambiente
 ├── package.json
@@ -171,7 +196,7 @@ bun run dev        # ou: npm run dev
 
 A aplicação ficará disponível em `http://localhost:5173` (Vite) com o servidor backend numa porta configurada.
 
-> **Nota:** As Estações 1 e 2 funcionam integralmente sem chave de API. A Estação 3 (Detetive Digital) requer uma chave válida do Google Gemini.
+> **Nota:** As Estações 1, 2 e 4 funcionam integralmente sem chave de API. A Estação 3 (Detetive Digital) requer uma chave válida do Google Gemini.
 
 ---
 
@@ -196,7 +221,7 @@ Consulta o ficheiro `.env.example` para a lista completa. A variável principal:
 - **Sem registo de utilizadores** nem recolha de dados pessoais
 - O progresso fica guardado **apenas no dispositivo** (`localStorage`)
 - Funcionalidades de voz, ecrã e ficheiros são processadas **apenas durante a análise** e não ficam armazenadas permanentemente
-- A aplicação utiliza **apenas dados fictícios** nos exercícios
+- A aplicação utiliza **apenas dados fictícios** nos exercícios (incluindo as palavras-passe da Estação 4)
 - Compatível com computadores, portáteis, tablets e projeção em sala
 
 ---
