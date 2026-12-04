@@ -4,7 +4,7 @@ export type StationId =
   | 'estacao-1-flashcards'
   | 'estacao-2-secretaria'
   | 'estacao-3-detetive'
-  | 'estacao-3-passwords'
+  | 'estacao-4-fortaleza'
   | 'estacao-4-privacidade';
 
 export type StationStatus = 'active' | 'coming_soon';

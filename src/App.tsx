@@ -70,7 +70,7 @@ export default function App() {
         onOpenHelp={() => setIsHelpOpen(true)}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
         {StationComponent ? (
           <StationComponent
             onBackToHub={() => setActiveStationId(null)}
@@ -90,7 +90,7 @@ export default function App() {
         aria-label="Créditos do Laboratório de Cibersegurança"
         className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 text-center sm:text-left">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-2 text-xs text-slate-600 dark:text-slate-400 text-center sm:text-left">
           <span>
             Imaginado por:{' '}
             <a
@@ -98,7 +98,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visitar a página pessoal de Nelson Garcia Barra (abre num novo separador)"
-              className="font-bold text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 underline-offset-4 hover:underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-xs"
+              className="inline-flex items-center min-h-[44px] lg:min-h-0 px-1 lg:px-0 font-bold text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 underline-offset-4 hover:underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-xs"
             >
               Nelson Garcia Barra
             </a>
@@ -110,7 +110,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir a plataforma Google AI Studio (abre num novo separador)"
-              className="font-bold text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 underline-offset-4 hover:underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-xs"
+              className="inline-flex items-center min-h-[44px] lg:min-h-0 px-1 lg:px-0 font-bold text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 underline-offset-4 hover:underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-xs"
             >
               Google AI Studio
             </a>

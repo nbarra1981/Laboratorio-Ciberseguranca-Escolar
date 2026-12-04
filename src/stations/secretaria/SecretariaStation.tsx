@@ -440,7 +440,7 @@ export function SecretariaStation(_props: StationComponentProps) {
   return (
     <div className="space-y-6 pb-10">
       {/* Header Station Title Bar */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xs transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-xs font-semibold text-sky-800 dark:text-sky-400">
             <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -458,7 +458,7 @@ export function SecretariaStation(_props: StationComponentProps) {
         <div
           role="group"
           aria-label="Modos de interação da Estação 2"
-          className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shrink-0"
+          className="grid grid-cols-1 sm:inline-flex sm:flex-wrap items-center gap-1.5 p-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl w-full lg:w-auto shrink-0"
         >
           <button
             type="button"
@@ -467,7 +467,7 @@ export function SecretariaStation(_props: StationComponentProps) {
               handleStopSpeech();
             }}
             aria-pressed={mode === 'explore'}
-            className={`min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
+            className={`min-h-[44px] lg:min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
               mode === 'explore'
                 ? 'bg-sky-700 dark:bg-sky-600 text-white shadow-xs'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-slate-700/80'
@@ -483,7 +483,7 @@ export function SecretariaStation(_props: StationComponentProps) {
               handleStopSpeech();
             }}
             aria-pressed={mode === 'challenge'}
-            className={`min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 tabular-nums ${
+            className={`min-h-[44px] lg:min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 tabular-nums ${
               mode === 'challenge'
                 ? 'bg-sky-700 dark:bg-sky-600 text-white shadow-xs'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-slate-700/80'
@@ -499,7 +499,7 @@ export function SecretariaStation(_props: StationComponentProps) {
               handleStopSpeech();
             }}
             aria-pressed={mode === 'quiz'}
-            className={`min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
+            className={`min-h-[44px] lg:min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 ${
               mode === 'quiz'
                 ? 'bg-sky-700 dark:bg-sky-600 text-white shadow-xs'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-white/80 dark:hover:bg-slate-700/80'
@@ -528,11 +528,11 @@ export function SecretariaStation(_props: StationComponentProps) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={handleResetChallenge}
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 text-xs font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[40px] px-3.5 py-2 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 text-xs font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap flex-1 sm:flex-none"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Reiniciar Desafio</span>
@@ -540,7 +540,7 @@ export function SecretariaStation(_props: StationComponentProps) {
               <button
                 type="button"
                 onClick={handleShowSolution}
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg bg-amber-700 text-white text-xs font-semibold hover:bg-amber-800 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[40px] px-3.5 py-2 rounded-lg bg-amber-700 text-white text-xs font-semibold hover:bg-amber-800 transition-colors whitespace-nowrap flex-1 sm:flex-none"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Mostrar Solução</span>
@@ -672,7 +672,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                     {exploredIds.length}/{SECRETARIA_ITEMS.length} explorados
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-4 gap-2">
                   {SECRETARIA_ITEMS.map((item) => {
                     const isSelected = selectedItem?.id === item.id;
                     const isExplored = exploredIds.includes(item.id);
@@ -681,7 +681,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                         key={item.id}
                         type="button"
                         onClick={() => handleSelectItem(item)}
-                        className={`text-left px-3 py-2 rounded-lg border text-xs transition-colors flex items-center gap-2 min-h-[40px] ${
+                        className={`text-left px-3 py-2 rounded-lg border text-xs transition-colors flex items-center gap-2 min-h-[44px] lg:min-h-[40px] ${
                           isSelected
                             ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-400 text-sky-950 dark:text-sky-200 font-semibold'
                             : isExplored
@@ -723,7 +723,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                         key={item.id}
                         type="button"
                         onClick={() => handleSelectItem(item)}
-                        className="text-left px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 text-xs text-slate-800 dark:text-slate-200 hover:border-sky-400 transition-colors flex items-center gap-2"
+                        className="text-left min-h-[44px] lg:min-h-[40px] px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 text-xs text-slate-800 dark:text-slate-200 hover:border-sky-400 transition-colors flex items-center gap-2"
                       >
                         <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400">
                           {item.number}.
@@ -740,7 +740,7 @@ export function SecretariaStation(_props: StationComponentProps) {
           {/* Right: Info Panel & Voice Explanation */}
           <div className="lg:col-span-5 space-y-4">
             {selectedItem ? (
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-md space-y-5 transition-colors">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-md space-y-5 transition-colors">
                 <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
                   <div className="space-y-1">
                     <p className="text-xs font-semibold text-sky-800 dark:text-sky-400">
@@ -759,7 +759,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                       setSelectedItem(null);
                     }}
                     aria-label="Fechar painel do elemento"
-                    className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white flex items-center justify-center transition-colors shrink-0"
+                    className="w-11 h-11 lg:w-9 lg:h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white flex items-center justify-center transition-colors shrink-0"
                   >
                     ✕
                   </button>
@@ -788,7 +788,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                       type="button"
                       onClick={() => handlePlayOrResume(selectedItem)}
                       disabled={(isPlaying && !isPaused) || isGeneratingAudio}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-xs font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 disabled:opacity-50 disabled:pointer-events-none transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[40px] px-4 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-xs font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 disabled:opacity-50 disabled:pointer-events-none transition-colors whitespace-nowrap"
                     >
                       {isGeneratingAudio ? (
                         <>
@@ -807,7 +807,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                       type="button"
                       onClick={handlePauseSpeech}
                       disabled={!isPlaying || isPaused}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[40px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
                     >
                       <Pause className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Pausar</span>
@@ -817,7 +817,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                       type="button"
                       onClick={handleStopSpeech}
                       disabled={!isPlaying && !isGeneratingAudio}
-                      className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-800 dark:hover:text-rose-300 disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[40px] px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 hover:text-rose-800 dark:hover:text-rose-300 disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
                     >
                       <Square className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Parar</span>
@@ -900,7 +900,7 @@ export function SecretariaStation(_props: StationComponentProps) {
         </div>
       ) : (
         /* Evaluation Quiz Mode with Shuffled Options & Immediate Feedback */
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-md max-w-3xl mx-auto space-y-6 transition-colors">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-8 shadow-md max-w-3xl mx-auto space-y-6 transition-colors">
           <div className="space-y-3 pb-5 border-b border-slate-200 dark:border-slate-800">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
@@ -978,7 +978,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                             type="button"
                             disabled={isAnswered}
                             onClick={() => handleSelectQuizOption(q.id, optIdx)}
-                            className={`w-full text-left p-4 rounded-xl border text-sm transition-colors flex items-start justify-between gap-3 ${buttonClass} ${
+                            className={`w-full text-left min-h-[44px] p-3.5 sm:p-4 rounded-xl border text-sm transition-colors flex flex-wrap sm:flex-nowrap items-start justify-between gap-2.5 sm:gap-3 ${buttonClass} ${
                               isAnswered ? 'cursor-default' : 'cursor-pointer'
                             }`}
                           >
@@ -992,13 +992,13 @@ export function SecretariaStation(_props: StationComponentProps) {
                             </span>
 
                             {isAnswered && isRightOption && (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 shrink-0">
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 shrink-0 ml-9 sm:ml-0">
                                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                                 <span>Correta</span>
                               </span>
                             )}
                             {isAnswered && isChosen && !isRightOption && (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-800 dark:text-rose-300 shrink-0">
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-800 dark:text-rose-300 shrink-0 ml-9 sm:ml-0">
                                 <XCircle className="w-4 h-4" aria-hidden="true" />
                                 <span>Incorreta</span>
                               </span>
@@ -1046,7 +1046,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                       type="button"
                       onClick={() => setCurrentQuizIndex(idx)}
                       aria-label={`Ir para pergunta ${idx + 1}`}
-                      className={`w-8 h-8 rounded-lg text-xs font-mono font-bold border transition-colors ${
+                      className={`w-11 h-11 lg:w-9 lg:h-9 rounded-lg text-xs font-mono font-bold border transition-colors ${
                         idx === currentQuizIndex
                           ? 'ring-2 ring-sky-500 border-sky-600 bg-sky-700 text-white'
                           : answered && right
@@ -1062,14 +1062,14 @@ export function SecretariaStation(_props: StationComponentProps) {
                 })}
               </div>
 
-              <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   disabled={currentQuizIndex === 0}
                   onClick={() => setCurrentQuizIndex((idx) => Math.max(0, idx - 1))}
-                  className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
                 >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                  <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Anterior</span>
                 </button>
 
@@ -1079,19 +1079,19 @@ export function SecretariaStation(_props: StationComponentProps) {
                     onClick={() =>
                       setCurrentQuizIndex((idx) => Math.min(quizQuestions.length - 1, idx + 1))
                     }
-                    className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 transition-colors"
                   >
                     <span>Seguinte</span>
-                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </button>
                 ) : (
                   <button
                     type="button"
                     disabled={!allQuizAnswered}
                     onClick={() => setQuizCompleted(true)}
-                    className="inline-flex items-center gap-1.5 min-h-[42px] px-6 py-2 rounded-lg bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 disabled:opacity-40 disabled:pointer-events-none transition-colors shadow-xs"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-6 py-2 rounded-lg bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 disabled:opacity-40 disabled:pointer-events-none transition-colors shadow-xs whitespace-normal text-center"
                   >
-                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>
                       {allQuizAnswered
                         ? 'Concluir Avaliação'
@@ -1143,7 +1143,7 @@ export function SecretariaStation(_props: StationComponentProps) {
                         <button
                           type="button"
                           onClick={() => handleReviewItemFromQuiz(rec.relatedItemId)}
-                          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-xs font-semibold hover:bg-sky-800 transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+                          className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[36px] px-3 py-1.5 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-xs font-semibold hover:bg-sky-800 transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
                         >
                           <span>Rever {rec.itemTitle}</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

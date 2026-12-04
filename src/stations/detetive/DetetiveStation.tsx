@@ -962,7 +962,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
       {/* Station Banner */}
       <section
         className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xs transition-colors ${
-          phase === 'active' ? 'p-4 sm:p-5' : 'p-6 sm:p-7'
+          phase === 'active' ? 'p-4 sm:p-5' : 'p-5 sm:p-7'
         }`}
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
@@ -1028,7 +1028,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <section
               aria-labelledby="profile-select-heading"
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4 shadow-xs"
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xs"
             >
               <div className="space-y-1">
                 <h2
@@ -1087,7 +1087,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
 
             <section
               aria-labelledby="mode-select-heading"
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4 shadow-xs"
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xs"
             >
               <div className="space-y-1">
                 <h2
@@ -1160,7 +1160,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
             <button
               type="button"
               onClick={handleStartSession}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 w-full sm:w-auto hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
               <span>Iniciar sessão</span>
@@ -1175,9 +1175,9 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
           {/* Controls Bar */}
           <section
             aria-label="Controlos da sessão"
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-xs"
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:flex-wrap lg:items-center justify-between gap-3 shadow-xs"
           >
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2.5 w-full lg:w-auto">
               <button
                 type="button"
                 onClick={() => void handleToggleMicrophone()}
@@ -1271,7 +1271,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
             <button
               type="button"
               onClick={() => void handleEndSession()}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-rose-700 dark:bg-rose-600 text-white text-sm font-semibold hover:bg-rose-800 dark:hover:bg-rose-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-rose-700 dark:bg-rose-600 text-white text-sm font-semibold w-full sm:w-auto hover:bg-rose-800 dark:hover:bg-rose-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
             >
               <PhoneOff className="w-4 h-4" aria-hidden="true" />
               <span>Terminar sessão</span>
@@ -1316,11 +1316,11 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
                   </p>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-2.5 pl-9">
+              <div className="flex flex-wrap gap-2.5 sm:pl-9">
                 <button
                   type="button"
                   onClick={handleStartSession}
-                  className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-lg bg-rose-700 dark:bg-rose-600 text-white text-xs sm:text-sm font-semibold hover:bg-rose-800 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-rose-700 dark:bg-rose-600 text-white text-xs sm:text-sm font-semibold hover:bg-rose-800 transition-colors"
                 >
                   <RefreshCw className="w-4 h-4" aria-hidden="true" />
                   <span>Tentar novamente</span>
@@ -1328,7 +1328,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
                 <button
                   type="button"
                   onClick={handleStartNewSession}
-                  className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-lg border border-rose-300 dark:border-rose-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-rose-900 dark:text-rose-200 hover:bg-rose-100/60"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg border border-rose-300 dark:border-rose-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-rose-900 dark:text-rose-200 hover:bg-rose-100/60"
                 >
                   <span>Alterar perfil ou modo</span>
                 </button>
@@ -1343,9 +1343,9 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
               aria-label="Diálogo socrático com O Detetive Digital"
               className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col overflow-hidden shadow-xs"
             >
-              <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300">
+              <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2">
-                  <Volume2 className="w-4 h-4 text-sky-700 dark:text-sky-400" aria-hidden="true" />
+                  <Volume2 className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" aria-hidden="true" />
                   <span>
                     Modo:{' '}
                     <strong className="text-slate-900 dark:text-slate-100">
@@ -1365,7 +1365,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
               {/* Transcript Feed */}
               <div
                 data-testid="detetive-transcript"
-                className="flex-1 min-h-[220px] max-h-[340px] overflow-y-auto p-4 sm:p-5 space-y-3.5"
+                className="flex-1 min-h-[200px] max-h-[52dvh] sm:max-h-[340px] overflow-y-auto p-4 sm:p-5 space-y-3.5"
               >
                 {transcript.length === 0 && tutorState !== 'unavailable' && (
                   <div className="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2.5 py-6 justify-center">
@@ -1431,7 +1431,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
                       tutorState === 'processing' ||
                       (!textInput.trim() && !isScreenSharing)
                     }
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 disabled:opacity-50 disabled:cursor-not-allowed self-end sm:self-stretch"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto sm:self-stretch"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
                     <span>Enviar</span>
@@ -1449,7 +1449,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
                     <button
                       type="button"
                       onClick={stopScreenShare}
-                      className="text-rose-700 dark:text-rose-400 hover:underline"
+                      className="text-rose-700 dark:text-rose-400 hover:underline min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center"
                     >
                       Parar
                     </button>
@@ -1468,7 +1468,7 @@ export function DetetiveStation({ onBackToHub }: StationComponentProps) {
                         'Analisa este ecrã partilhado do ponto de vista de cibersegurança escolar.',
                       )
                     }
-                    className="w-full inline-flex items-center justify-center gap-2 min-h-[40px] px-3 py-2 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-xs font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] lg:min-h-[40px] px-3 py-2 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-xs font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 disabled:opacity-50"
                   >
                     <Search className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Analisar ecrã agora</span>

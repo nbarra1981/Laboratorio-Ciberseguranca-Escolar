@@ -95,9 +95,9 @@ export function FlashCardStage({
             <div>
               {/* Domain Header Band */}
               <div
-                className={`px-5 sm:px-6 py-3 border-b ${domain.borderClass} ${domain.softBgClass} flex items-center justify-between gap-3`}
+                className={`px-4 sm:px-6 py-3 border-b ${domain.borderClass} ${domain.softBgClass} flex items-center justify-between gap-3`}
               >
-                <div className={`flex items-center gap-2.5 ${domain.textClass}`}>
+                <div className={`flex items-center gap-2.5 min-w-0 ${domain.textClass}`}>
                   <DomainIcon iconName={domain.iconName} className="w-4 h-4 shrink-0" />
                   <span className="text-xs sm:text-sm font-semibold">
                     Domínio {domain.order} · {domain.name}
@@ -109,7 +109,7 @@ export function FlashCardStage({
               </div>
 
               {/* Question Body */}
-              <div className="p-5 sm:p-6 flex flex-col justify-center">
+              <div className="p-4 sm:p-6 flex flex-col justify-center">
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
                   Situação escolar ou pergunta
                 </p>
@@ -120,7 +120,7 @@ export function FlashCardStage({
             </div>
 
             {/* Front Footer Prompt */}
-            <div className="px-5 sm:px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 {isAssessmentMode
                   ? 'Formula a tua resposta mentalmente antes de virar a carta.'
@@ -130,7 +130,7 @@ export function FlashCardStage({
                 type="button"
                 onClick={onFlip}
                 disabled={isFlipped}
-                className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] lg:min-h-[42px] px-4 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold whitespace-nowrap shrink-0 w-full sm:w-auto hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
               >
                 <RotateCw className="w-4 h-4" aria-hidden="true" />
                 <span>Virar carta</span>
@@ -148,9 +148,9 @@ export function FlashCardStage({
             <div>
               {/* Domain Header Band */}
               <div
-                className={`px-5 sm:px-6 py-3 ${domain.colorClass} flex items-center justify-between gap-3`}
+                className={`px-4 sm:px-6 py-3 ${domain.colorClass} flex items-center justify-between gap-3`}
               >
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <DomainIcon iconName={domain.iconName} className="w-4 h-4 shrink-0" />
                   <span className="text-xs sm:text-sm font-semibold">
                     Domínio {domain.order} · {domain.shortName}
@@ -162,7 +162,7 @@ export function FlashCardStage({
               </div>
 
               {/* Answer & Practical School Tip */}
-              <div className="p-5 sm:p-6 space-y-4">
+              <div className="p-4 sm:p-6 space-y-4">
                 <div>
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
                     Explicação e procedimento correto
@@ -187,7 +187,7 @@ export function FlashCardStage({
             </div>
 
             {/* Back Footer Flip-back */}
-            <div className="px-5 sm:px-6 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 flex items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-slate-600 dark:text-slate-300">
                 {isAssessmentMode
                   ? 'Avalia a tua recordação abaixo para continuar.'
@@ -197,7 +197,7 @@ export function FlashCardStage({
                 type="button"
                 onClick={onFlip}
                 disabled={!isFlipped}
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0 w-full sm:w-auto hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
               >
                 <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ver frente</span>
@@ -209,23 +209,23 @@ export function FlashCardStage({
 
       {/* Mode Controls Bar */}
       {mode === 'free' ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3 pt-1">
           <button
             type="button"
             onClick={onPrev}
             disabled={!canGoPrev}
-            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Carta anterior</span>
           </button>
 
           <button
             type="button"
             onClick={onFlip}
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-slate-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="col-span-2 sm:col-span-1 order-first sm:order-none inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-slate-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
           >
-            <RotateCw className="w-4 h-4" aria-hidden="true" />
+            <RotateCw className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{isFlipped ? 'Ver pergunta' : 'Virar carta'}</span>
           </button>
 
@@ -233,10 +233,10 @@ export function FlashCardStage({
             type="button"
             onClick={onNext}
             disabled={!canGoNext}
-            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
           >
             <span>Carta seguinte</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
         </div>
       ) : (

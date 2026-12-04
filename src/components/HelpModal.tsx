@@ -32,18 +32,18 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="help-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 dark:bg-slate-950/80 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/50 dark:bg-slate-950/80 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
         }
       }}
     >
-      <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl">
-        <div className="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between gap-4">
+      <div className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl">
+        <div className="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
           <h2
             id="help-modal-title"
-            className="text-xl font-display font-bold text-slate-900 dark:text-slate-50"
+            className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-slate-50"
           >
             Como funciona a Estação 1 — FlashCards
           </h2>
@@ -52,13 +52,13 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Fechar janela de ajuda"
-            className="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="w-11 h-11 lg:w-10 lg:h-10 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-6 space-y-6 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
           {/* Learning Modes */}
           <section className="space-y-2.5">
             <h3 className="text-base font-display font-bold text-slate-900 dark:text-slate-50">

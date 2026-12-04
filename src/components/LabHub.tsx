@@ -31,16 +31,16 @@ export function LabHub({
   return (
     <div className="space-y-12 pb-10">
       {/* Hero Split */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xs transition-colors">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
+        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-8 flex flex-col justify-between shadow-xs transition-colors">
           <div className="space-y-4">
             <p className="text-xs font-semibold text-sky-800 dark:text-sky-400">
               Ambiente Educativo Modular · Segurança Digital Escolar
             </p>
-            <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-slate-50 leading-tight text-balance">
+            <h1 className="text-2xl min-[375px]:text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-slate-50 leading-tight text-balance">
               Laboratório de Cibersegurança
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-sm min-[375px]:text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
               Espaço interativo de aprendizagem prática dedicado à literacia digital e à proteção da informação em contexto escolar. Através de estações autónomas e temáticas, transforma desafios reais do quotidiano da escola em experiências práticas de descoberta e prevenção.
             </p>
           </div>
@@ -92,10 +92,10 @@ export function LabHub({
               alt="Ilustração de um laboratório de informática escolar com ecrãs sobre cibersegurança"
               referrerPolicy="no-referrer"
               onError={() => setImageFailed(true)}
-              className="w-full h-64 lg:h-full object-cover dark:brightness-90 dark:contrast-105"
+              className="w-full h-52 min-[375px]:h-60 sm:h-72 lg:h-full object-cover dark:brightness-90 dark:contrast-105"
             />
           ) : (
-            <div className="w-full h-64 lg:h-full bg-gradient-to-br from-sky-50 via-slate-50 to-emerald-50 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950 flex flex-col items-center justify-center p-6 text-center">
+            <div className="w-full h-52 min-[375px]:h-60 sm:h-72 lg:h-full bg-gradient-to-br from-sky-50 via-slate-50 to-emerald-50 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950 flex flex-col items-center justify-center p-6 text-center">
               <ShieldCheck className="w-12 h-12 text-sky-700 dark:text-sky-400 mb-3" aria-hidden="true" />
               <p className="font-display font-bold text-slate-900 dark:text-slate-50">
                 Estações de Aprendizagem Digital
@@ -133,7 +133,7 @@ export function LabHub({
             return (
               <article
                 key={station.id}
-                className={`rounded-2xl border p-6 flex flex-col justify-between transition-colors ${
+                className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between transition-colors ${
                   isActive
                     ? 'bg-white dark:bg-slate-900 border-sky-200 dark:border-sky-800/80 shadow-xs'
                     : 'bg-slate-100/70 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
@@ -159,7 +159,7 @@ export function LabHub({
                   </div>
 
                   <h3
-                    className={`text-xl font-display font-bold ${
+                    className={`text-lg sm:text-xl font-display font-bold ${
                       isActive
                         ? 'text-slate-900 dark:text-slate-50'
                         : 'text-slate-700 dark:text-slate-200'
@@ -177,7 +177,7 @@ export function LabHub({
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                     {station.methodology}
                   </span>
@@ -187,13 +187,13 @@ export function LabHub({
                       type="button"
                       onClick={() => onSelectStation(station.id)}
                       aria-label={`Entrar na Estação ${station.number}: ${station.title}`}
-                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-4 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 dark:focus-visible:ring-sky-400"
                     >
                       <span>Entrar na estação</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap shrink-0">
+                    <span className="inline-flex items-center gap-1.5 min-h-[40px] sm:px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap shrink-0">
                       <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Próxima estação em breve</span>
                     </span>

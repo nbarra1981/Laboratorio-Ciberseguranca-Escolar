@@ -54,7 +54,7 @@ export function LearningReportView({
       className="space-y-6"
     >
       {/* Header card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-7 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <p className="text-xs font-semibold text-sky-800 dark:text-sky-400">
@@ -84,7 +84,7 @@ export function LearningReportView({
 
       {/* Situation + Risks */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3 shadow-xs">
+        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-3 shadow-xs">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-50">
             <Compass className="w-5 h-5 text-sky-700 dark:text-sky-400" aria-hidden="true" />
             <h3 className="text-base font-display font-bold">
@@ -96,7 +96,7 @@ export function LearningReportView({
           </p>
         </article>
 
-        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3 shadow-xs">
+        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-3 shadow-xs">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-50">
             <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
             <h3 className="text-base font-display font-bold">
@@ -113,7 +113,7 @@ export function LearningReportView({
 
       {/* Autonomous vs Tutor-Assisted Distinction */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <article className="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-6 space-y-3">
+        <article className="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-4 sm:p-6 space-y-3">
           <div className="flex items-center gap-2 text-emerald-950 dark:text-emerald-200">
             <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             <h3 className="text-base font-display font-bold">
@@ -130,7 +130,7 @@ export function LearningReportView({
           </ul>
         </article>
 
-        <article className="bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 rounded-2xl p-6 space-y-3">
+        <article className="bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 rounded-2xl p-4 sm:p-6 space-y-3">
           <div className="flex items-center gap-2 text-sky-950 dark:text-sky-200">
             <Lightbulb className="w-5 h-5 text-sky-700 dark:text-sky-400" aria-hidden="true" />
             <h3 className="text-base font-display font-bold">
@@ -150,7 +150,7 @@ export function LearningReportView({
 
       {/* Good Practices, Aspects to Review, Recommendations */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3 shadow-xs">
+        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-3 shadow-xs">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-50">
             <ShieldCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             <h3 className="text-base font-display font-bold">
@@ -164,7 +164,7 @@ export function LearningReportView({
           </ul>
         </article>
 
-        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3 shadow-xs">
+        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-3 shadow-xs">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-50">
             <Target className="w-5 h-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
             <h3 className="text-base font-display font-bold">
@@ -178,7 +178,7 @@ export function LearningReportView({
           </ul>
         </article>
 
-        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3 shadow-xs">
+        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-3 shadow-xs">
           <div className="flex items-center gap-2 text-slate-900 dark:text-slate-50">
             <Sparkles className="w-5 h-5 text-sky-700 dark:text-sky-400" aria-hidden="true" />
             <h3 className="text-base font-display font-bold">
@@ -194,11 +194,11 @@ export function LearningReportView({
       </div>
 
       {/* Footer Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 pt-2">
         <button
           type="button"
           onClick={onBackToHub}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-100 w-full sm:w-auto hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Regressar ao Painel Principal</span>
@@ -207,7 +207,7 @@ export function LearningReportView({
         <button
           type="button"
           onClick={onStartNewSession}
-          className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold w-full sm:w-auto hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
         >
           <RotateCcw className="w-4 h-4" aria-hidden="true" />
           <span>Nova investigação</span>

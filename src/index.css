@@ -69,3 +69,52 @@
     transition: none;
   }
 }
+
+@page {
+  size: A4 portrait;
+  margin: 16mm;
+}
+
+@media print {
+  body.worksheet-print-mode {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body.worksheet-print-mode #root > div > header,
+  body.worksheet-print-mode #root > div > footer,
+  body.worksheet-print-mode #root > div > main nav,
+  body.worksheet-print-mode [data-no-print="true"] {
+    display: none !important;
+  }
+
+  body.worksheet-print-mode main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.worksheet-print-mode [data-worksheet-sheet="true"] {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body.worksheet-print-mode .worksheet-page-break {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+
+  body.worksheet-print-mode .worksheet-question-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

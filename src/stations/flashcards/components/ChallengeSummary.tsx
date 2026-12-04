@@ -33,8 +33,8 @@ export function ChallengeSummary({
       className="max-w-3xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden transition-colors"
     >
       {/* Positive Pedagogical Header */}
-      <div className="bg-sky-50 dark:bg-sky-950/50 border-b border-sky-200 dark:border-sky-800/80 px-6 sm:px-8 py-6">
-        <div className="flex items-start gap-4">
+      <div className="bg-sky-50 dark:bg-sky-950/50 border-b border-sky-200 dark:border-sky-800/80 px-4 sm:px-8 py-5 sm:py-6">
+        <div className="flex items-start gap-3 sm:gap-4">
           <div className="w-11 h-11 rounded-xl bg-sky-700 dark:bg-sky-600 text-white flex items-center justify-center shrink-0">
             <Award className="w-6 h-6" aria-hidden="true" />
           </div>
@@ -46,7 +46,7 @@ export function ChallengeSummary({
                   ? 'Resumo Final · Ciclo de Revisão'
                   : 'Resumo Final · Modo Desafio'}
             </p>
-            <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-slate-50">
               {summary.feedbackTitle}
             </h2>
             <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 mt-1.5 leading-relaxed">
@@ -56,9 +56,9 @@ export function ChallengeSummary({
         </div>
       </div>
 
-      <div className="p-6 sm:p-8 space-y-6">
+      <div className="p-4 sm:p-8 space-y-6">
         {/* Global metrics grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
             <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
               Cartas reveladas
@@ -191,23 +191,23 @@ export function ChallengeSummary({
         </div>
 
         {/* Action buttons */}
-        <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackToHub}
-            className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-100 w-full sm:w-auto hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Regressar ao Laboratório</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full sm:w-auto">
             {hasWeakCards && (
               <button
                 type="button"
                 onClick={onReviewWeakCards}
                 title="Inclui cartas marcadas «Com dúvidas» e «Não me lembrei»"
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 text-sm font-semibold text-amber-950 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 text-sm font-semibold text-amber-950 dark:text-amber-200 w-full sm:w-auto hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
               >
                 <BookOpenCheck className="w-4 h-4" aria-hidden="true" />
                 <span>Rever cartas ({summary.weakCardIds.length})</span>
@@ -217,7 +217,7 @@ export function ChallengeSummary({
             <button
               type="button"
               onClick={onStartNewChallenge}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold w-full sm:w-auto hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
             >
               <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>Iniciar novo desafio</span>

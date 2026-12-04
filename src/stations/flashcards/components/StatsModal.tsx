@@ -69,15 +69,15 @@ export function StatsModal({
         }
       }}
     >
-      <div className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl">
-        <div className="sticky top-0 z-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <div className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl">
+        <div className="sticky top-0 z-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">
               <BarChart3 className="w-4 h-4" aria-hidden="true" />
             </div>
             <h2
               id="stats-modal-title"
-              className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-slate-50 truncate"
+              className="text-base sm:text-xl font-display font-bold text-slate-900 dark:text-slate-50 truncate"
             >
               Estatísticas e Dashboard
             </h2>
@@ -88,13 +88,13 @@ export function StatsModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar estatísticas"
-            className="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="w-11 h-11 lg:w-10 lg:h-10 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-6">
           <DashboardStats items={domainChartData} />
           <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
             <ProgressPanel
@@ -112,11 +112,11 @@ export function StatsModal({
           </div>
         </div>
 
-        <div className="px-5 sm:px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex justify-end">
+        <div className="px-4 sm:px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[42px] px-5 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+            className="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-lg bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
           >
             Fechar
           </button>

@@ -2,6 +2,7 @@ import type { StationDefinition } from './types';
 import { FlashCardsStation } from '../stations/flashcards/FlashCardsStation';
 import { SecretariaStation } from '../stations/secretaria/SecretariaStation';
 import { DetetiveStation } from '../stations/detetive/DetetiveStation';
+import { FortalezaStation } from '../stations/fortaleza/FortalezaStation';
 
 /**
  * Registo central de estações do Laboratório de Informática.
@@ -69,17 +70,23 @@ export const stationsRegistry: StationDefinition[] = [
     component: DetetiveStation,
   },
   {
-    id: 'estacao-3-passwords',
+    id: 'estacao-4-fortaleza',
     number: 4,
-    title: 'Oficina de Palavras-Passe e MFA',
-    shortTitle: 'Oficina de Acessos',
-    subtitle: 'Estação 4 — Construção de Credenciais Seguras',
+    title: 'A Fortaleza Digital',
+    shortTitle: 'A Fortaleza Digital',
+    subtitle: 'Estação 4 — A Fortaleza Digital',
     description:
-      'Experiências interativas para avaliar a robustez de frases-passe fictícias e compreender o papel da autenticação multifator.',
-    methodology: 'Experimentação interativa',
-    estimatedTime: 'Em preparação',
-    status: 'coming_soon',
-    topics: ['Frases-passe', 'Gestores de credenciais', 'Segundo fator'],
+      'Laboratório de palavras-passe fictícias, simulador de autenticação multifator, efeito dominó da reutilização de credenciais e desafio interativo por níveis.',
+    methodology: 'Simulação interativa e desafio prático',
+    estimatedTime: '15 a 25 min',
+    status: 'active',
+    topics: [
+      'Palavras-passe seguras',
+      'Autenticação multifator',
+      'Gestores de credenciais',
+      'Proteção de contas',
+    ],
+    component: FortalezaStation,
   },
   {
     id: 'estacao-4-privacidade',
