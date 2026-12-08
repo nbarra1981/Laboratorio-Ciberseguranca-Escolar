@@ -33,6 +33,33 @@ test('analyzeFictionalPassword rejects short or predictable passwords even when 
 
   const strongPassphrase = analyzeFictionalPassword('farol-caderno-pinheiro-bussola');
   assert.equal(strongPassphrase.level, 'robusta');
+
+  const spacedPassphrase = analyzeFictionalPassword('farol caderno pinheiro bussola');
+  assert.equal(spacedPassphrase.level, 'robusta');
+});
+
+test('analyzeFictionalPassword treats empty and whitespace-only inputs as empty/invalid without rewarding length', () => {
+  for (const input of ['', ' ', ' '.repeat(16), '\t'.repeat(16), ' \n\t ']) {
+    const result = analyzeFictionalPassword(input);
+    assert.equal(result.level, 'muito_fraca');
+    assert.equal(result.label, 'Muito fraca');
+    assert.equal(result.meterPercent, 0);
+    assert.equal(result.length, 0);
+    assert.ok(result.issues.length > 0);
+    assert.ok(!result.stepByStep[0].includes('excelente comprimento'));
+  }
+});
+
+test('analyzeFictionalPassword uses consistent singular phrasing for 1-character passwords', () => {
+  const oneChar = analyzeFictionalPassword('A');
+  assert.equal(oneChar.length, 1);
+  assert.equal(oneChar.level, 'muito_fraca');
+  const allText = [...oneChar.issues, ...oneChar.stepByStep].join(' ');
+  assert.ok(oneChar.issues.some((i) => i.includes('1 caráter')));
+  assert.ok(oneChar.stepByStep.some((s) => s.includes('1 caráter')));
+  assert.ok(oneChar.stepByStep.some((s) => s.includes('1 posição')));
+  assert.ok(!allText.includes('1 caracteres'));
+  assert.ok(!allText.includes('1 posições'));
 });
 
 test('generateCryptoPassword respects requested length and enabled character sets', () => {
@@ -48,6 +75,40 @@ test('generateCryptoPassword respects requested length and enabled character set
   assert.match(pw, /[a-z]/);
   assert.match(pw, /[0-9]/);
   assert.match(pw, /[!@#$%&*?\-_+=]/);
+
+  assert.throws(
+    () =>
+      generateCryptoPassword({
+        length: 16,
+        includeUpper: false,
+        includeLower: false,
+        includeDigits: false,
+        includeSymbols: false,
+      }),
+    /pelo menos um conjunto/,
+  );
+  assert.throws(
+    () =>
+      generateCryptoPassword({
+        length: Number.NaN,
+        includeUpper: true,
+        includeLower: true,
+        includeDigits: true,
+        includeSymbols: true,
+      }),
+    /número válido/,
+  );
+  assert.throws(
+    () =>
+      generateCryptoPassword({
+        length: Number.POSITIVE_INFINITY,
+        includeUpper: true,
+        includeLower: true,
+        includeDigits: true,
+        includeSymbols: true,
+      }),
+    /número válido/,
+  );
 });
 
 test('generateCryptoPassphrase draws words from local Portuguese wordlist with requested count', () => {
@@ -63,6 +124,27 @@ test('generateCryptoPassphrase draws words from local Portuguese wordlist with r
   for (const part of parts) {
     assert.ok(PORTUGUESE_PASSPHRASE_WORDS.includes(part));
   }
+
+  assert.throws(
+    () =>
+      generateCryptoPassphrase({
+        wordCount: Number.NaN,
+        separator: '-',
+        capitalize: false,
+        appendDigit: false,
+      }),
+    /número válido/,
+  );
+  assert.throws(
+    () =>
+      generateCryptoPassphrase({
+        wordCount: Number.NEGATIVE_INFINITY,
+        separator: '-',
+        capitalize: false,
+        appendDigit: false,
+      }),
+    /número válido/,
+  );
 });
 
 test('CHALLENGE_QUESTION_BANK has at least 30 questions balanced across all 3 difficulties', () => {

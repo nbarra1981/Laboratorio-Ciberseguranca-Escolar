@@ -106,7 +106,7 @@ export const DOMINO_SERVICES: readonly DominoService[] = [
 
 export const CHALLENGE_QUESTION_BANK: readonly ChallengeQuestion[] = [
   // ==========================================
-  // NÍVEL 1 — INICIADO (11 questões)
+  // NÍVEL 1 — INICIADO (20 questões)
   // ==========================================
   {
     id: 'ini-01',
@@ -297,9 +297,165 @@ export const CHALLENGE_QUESTION_BANK: readonly ChallengeQuestion[] = [
     bestPractice:
       'Perante uma fuga confirmada, substitui de imediato qualquer palavra-passe igual por uma única e nova.',
   },
+  {
+    id: 'ini-12',
+    difficulty: 'iniciado',
+    format: 'escolha_multipla',
+    topic: 'Criação de palavras-passe seguras',
+    prompt:
+      'Qual destas combinações fictícias deve ser evitada ao proteger uma conta escolar por ser fácil de adivinhar?',
+    options: [
+      'tapete-limao-farol-nuvem',
+      'vento-castelo-caderno-estrela',
+      'benfica1904',
+      'martelo-rio-escola-livro',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Nomes de clubes, datas conhecidas e palavras comuns seguidas de anos são testados nos primeiros segundos por programas automáticos.',
+    bestPractice:
+      'Evita referências pessoais, clubes, datas e nomes comuns; prefere quatro ou mais palavras aleatórias independentes.',
+  },
+  {
+    id: 'ini-13',
+    difficulty: 'iniciado',
+    format: 'decisao',
+    topic: 'Proteção da identidade digital',
+    prompt:
+      'Num computador partilhado da sala de informática, o navegador pergunta: «Guardar palavra-passe para este site?». O que deves escolher?',
+    options: [
+      'Selecionar «Nunca» ou «Agora não» e terminar a sessão no final da aula.',
+      'Carregar em «Guardar» para entrar mais depressa na aula seguinte.',
+      'Guardar apenas se estiveres atrasado para o intervalo.',
+      'Deixar a sessão aberta para o colega seguinte poder usar o mesmo perfil.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Guardar credenciais num computador partilhado permite que o utilizador seguinte entre diretamente nas tuas contas.',
+    bestPractice:
+      'Recusa sempre guardar palavras-passe em equipamentos partilhados e termina todas as sessões ao sair.',
+  },
+  {
+    id: 'ini-14',
+    difficulty: 'iniciado',
+    format: 'verdadeiro_falso',
+    topic: 'Gestores de palavras-passe',
+    prompt:
+      'Verdadeiro ou falso: apontar as palavras-passe num papel colado no monitor ou debaixo do teclado expõe a conta a qualquer pessoa que passe pela secretária.',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 0,
+    explanation:
+      'Verdadeiro. Bilhetes visíveis junto ao computador são uma das formas mais simples de alguém aceder às contas sem conhecimento técnico.',
+    bestPractice:
+      'Nunca deixes credenciais escritas em papéis visíveis; utiliza um gestor cifrado ou memoriza frases-passe robustas.',
+  },
+  {
+    id: 'ini-15',
+    difficulty: 'iniciado',
+    format: 'escolha_multipla',
+    topic: 'Autenticação multifator',
+    prompt:
+      'Qual dos seguintes exemplos representa o fator biométrico («algo que és») na autenticação?',
+    options: [
+      'Um código de 6 dígitos enviado por SMS',
+      'Uma frase-passe de quatro palavras',
+      'Uma chave física ligada por USB',
+      'A impressão digital ou o reconhecimento facial no teu equipamento',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Características físicas únicas do utilizador, como a impressão digital ou o rosto, correspondem ao fator «algo que és».',
+    bestPractice:
+      'Combina desbloqueio biométrico local do equipamento com palavras-passe fortes e segundo fator nas contas principais.',
+  },
+  {
+    id: 'ini-16',
+    difficulty: 'iniciado',
+    format: 'decisao',
+    topic: 'Partilha de credenciais',
+    prompt:
+      'Recebes uma mensagem inesperada numa rede social a prometer um prémio escolar se introduzires o teu e-mail e palavra-passe numa página externa. Como procedes?',
+    options: [
+      'Introduzes uma palavra-passe parecida para ver se funciona.',
+      'Envias os dados depressa antes que o prazo termine.',
+      'Ignoras o pedido, não clicas na hiperligação e avisas um professor ou encarregado de educação.',
+      'Partilhas a hiperligação no grupo da turma.',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Promessas de prémios com pedido imediato de credenciais fora do portal oficial são tentativas típicas de phishing.',
+    bestPractice:
+      'Desconfia de ofertas inesperadas que pedem palavras-passe e confirma sempre pelos canais oficiais da escola.',
+  },
+  {
+    id: 'ini-17',
+    difficulty: 'iniciado',
+    format: 'verdadeiro_falso',
+    topic: 'Criação de palavras-passe seguras',
+    prompt:
+      'Verdadeiro ou falso: quanto mais curta for uma palavra-passe (por exemplo, 5 ou 6 caracteres), mais difícil é para um programa automático descobri-la.',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 1,
+    explanation:
+      'Falso. Palavras-passe curtas têm muito poucas combinações possíveis e podem ser testadas em segundos ou minutos.',
+    bestPractice:
+      'Adota palavras-passe ou frases-passe longas, idealmente com 14 ou mais caracteres.',
+  },
+  {
+    id: 'ini-18',
+    difficulty: 'iniciado',
+    format: 'escolha_multipla',
+    topic: 'Reutilização de palavras-passe',
+    prompt:
+      'Se utilizares exatamente a mesma palavra-passe em cinco plataformas diferentes e uma delas sofrer uma invasão, quantas das tuas contas ficam em risco imediato?',
+    options: [
+      'Apenas a conta onde ocorreu a invasão.',
+      'Todas as cinco contas que partilham a mesma palavra-passe.',
+      'Nenhuma, desde que desligues o monitor.',
+      'Apenas as contas abertas ao fim de semana.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Quando uma palavra-passe é reutilizada, a exposição numa única plataforma compromete automaticamente todas as outras onde foi usada.',
+    bestPractice:
+      'Cria uma palavra-passe distinta para cada serviço escolar ou pessoal.',
+  },
+  {
+    id: 'ini-19',
+    difficulty: 'iniciado',
+    format: 'decisao',
+    topic: 'Proteção da identidade digital',
+    prompt:
+      'Precisas de ir buscar um livro à secretaria e vais deixar o computador da aula desbloqueado durante alguns minutos. Qual é o procedimento correto?',
+    options: [
+      'Baixar o brilho do ecrã ao mínimo.',
+      'Minimizar apenas a janela do correio eletrónico.',
+      'Pedir ao colega do lado para olhar pelo computador.',
+      'Bloquear o ecrã do computador antes de te levantares da cadeira.',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Deixar a sessão desbloqueada permite a qualquer pessoa aceder às tuas contas ou enviar mensagens em teu nome em segundos.',
+    bestPractice:
+      'Bloqueia sempre o computador (por exemplo, Windows + L ou Ctrl + Cmd + Q) sempre que te ausentares.',
+  },
+  {
+    id: 'ini-20',
+    difficulty: 'iniciado',
+    format: 'verdadeiro_falso',
+    topic: 'Recuperação segura de contas',
+    prompt:
+      'Verdadeiro ou falso: manter um método de recuperação atualizado (como um e-mail secundário seguro ou códigos de reserva guardados) ajuda a recuperar a conta se perderes o acesso.',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 0,
+    explanation:
+      'Verdadeiro. Sem métodos de recuperação válidos e atualizados, a perda de um telemóvel ou o esquecimento da palavra-passe pode bloquear permanentemente a conta.',
+    bestPractice:
+      'Verifica periodicamente os contactos de recuperação da tua conta e guarda os códigos de reserva em local seguro.',
+  },
 
   // ==========================================
-  // NÍVEL 2 — INTERMÉDIO (11 questões)
+  // NÍVEL 2 — INTERMÉDIO (20 questões)
   // ==========================================
   {
     id: 'med-01',
@@ -495,9 +651,165 @@ export const CHALLENGE_QUESTION_BANK: readonly ChallengeQuestion[] = [
     bestPractice:
       'Substitui SMS por aplicação autenticadora, chave física ou passkey sempre que a plataforma o permita.',
   },
+  {
+    id: 'med-12',
+    difficulty: 'intermedio',
+    format: 'decisao',
+    topic: 'Criação de palavras-passe seguras',
+    prompt:
+      'Ao criar uma conta escolar nova, a plataforma exige pelo menos 12 caracteres sem proibir espaços ou hífenes. Qual destas estratégias equilibra melhor facilidade de escrita e robustez?',
+    options: [
+      'Repetir o teu primeiro nome três vezes seguidas.',
+      'Escrever «123456789012» por cumprir os 12 caracteres.',
+      'Criar uma frase-passe longa de 4 ou 5 palavras aleatórias independentes ou gerada por gestor.',
+      'Juntar o nome da escola com a tua turma atual.',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Frases-passe com várias palavras aleatórias aumentam muito o comprimento sem exigir padrões óbvios ou repetições.',
+    bestPractice:
+      'Sempre que criares uma credencial memorizável, escolhe quatro ou mais palavras sem relação entre si.',
+  },
+  {
+    id: 'med-13',
+    difficulty: 'intermedio',
+    format: 'escolha_multipla',
+    topic: 'Autenticação multifator',
+    prompt:
+      'Por que razão os códigos de verificação enviados por SMS são considerados menos seguros do que uma aplicação autenticadora?',
+    options: [
+      'Podem ser intercetados por troca fraudulenta de cartão SIM (SIM swapping) e dependem da rede móvel.',
+      'Porque os códigos SMS têm sempre 20 letras maiúsculas.',
+      'Porque só funcionam quando o computador está desligado.',
+      'Porque o SMS cifra automaticamente o disco rígido.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'A rede telefónica pode ser explorada por transferência indevida de número (SIM swapping) ou interceção de mensagens, ao contrário das chaves locais da aplicação autenticadora.',
+    bestPractice:
+      'Dá preferência a aplicações autenticadoras, chaves físicas ou passkeys em vez de códigos por SMS.',
+  },
+  {
+    id: 'med-14',
+    difficulty: 'intermedio',
+    format: 'verdadeiro_falso',
+    topic: 'Gestores de palavras-passe',
+    prompt:
+      'Verdadeiro ou falso: como um gestor de palavras-passe preenche automaticamente os dados apenas quando o domínio real corresponde ao guardado, também ajuda a detetar páginas falsas (phishing).',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 0,
+    explanation:
+      'Verdadeiro. Se o gestor não sugerir o preenchimento automático num site que parece oficial, é um forte sinal de que o endereço é fraudulento.',
+    bestPractice:
+      'Usa o preenchimento automático do gestor e desconfia de imediato se o mesmo não reconhecer a página.',
+  },
+  {
+    id: 'med-15',
+    difficulty: 'intermedio',
+    format: 'decisao',
+    topic: 'Fugas de dados',
+    prompt:
+      'Recebes uma notificação fidedigna de que um serviço educativo antigo onde te registaste com o e-mail escolar sofreu uma fuga de dados. Não tens certeza se reutilizaste essa palavra-passe noutras contas. Qual é a resposta mais prudente?',
+    options: [
+      'Apagar apenas a aplicação do telemóvel sem alterar credenciais.',
+      'Alterar somente a fotografia de perfil da conta.',
+      'Criar uma nova conta no mesmo serviço usando a mesma palavra-passe.',
+      'Alterar a palavra-passe desse serviço, substituir qualquer outra conta que possa usar a mesma e confirmar que o MFA está ativo.',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Na dúvida sobre reutilização, deves cortar o risco de efeito dominó alterando todas as contas potencialmente ligadas e garantindo MFA ativo.',
+    bestPractice:
+      'Perante fugas de dados, renova credenciais potencialmente repetidas e verifica a ativação do segundo fator.',
+  },
+  {
+    id: 'med-16',
+    difficulty: 'intermedio',
+    format: 'escolha_multipla',
+    topic: 'Proteção da identidade digital',
+    prompt:
+      'Que precaução ajuda a proteger as tuas contas escolares quando precisas de aceder a materiais a partir de uma rede Wi-Fi pública?',
+    options: [
+      'Desativar o segundo fator para acelerar a ligação.',
+      'Confirmar ligações cifradas (HTTPS), evitar operações críticas sem necessidade ou usar dados móveis / ligação segura da escola.',
+      'Aceitar qualquer aviso de certificado de segurança inválido sem ler.',
+      'Deixar as contas abertas em todas as janelas para não voltar a digitar a palavra-passe.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Em redes públicas partilhadas, ligações não cifradas ou certificados manipulados aumentam o risco de interceção de tráfego ou sessões.',
+    bestPractice:
+      'Evita iniciar sessões sensíveis em redes abertas desconhecidas; prefere ligação móvel pessoal ou rede escolar segura.',
+  },
+  {
+    id: 'med-17',
+    difficulty: 'intermedio',
+    format: 'verdadeiro_falso',
+    topic: 'Reutilização de palavras-passe',
+    prompt:
+      'Verdadeiro ou falso: alterar apenas o ano no final de uma mesma palavra-passe (por exemplo, «Escola2024!», «Escola2025!», «Escola2026!») impede eficazmente que atacantes deduzam a nova combinação após uma fuga.',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 1,
+    explanation:
+      'Falso. Quando uma variante é conhecida, regras automáticas testam imediatamente anos adjacentes e pequenas variações no fim ou no início.',
+    bestPractice:
+      'Cada nova palavra-passe deve ser totalmente independente da anterior, sem incrementos de números ou anos.',
+  },
+  {
+    id: 'med-18',
+    difficulty: 'intermedio',
+    format: 'decisao',
+    topic: 'Pedidos de autenticação inesperados',
+    prompt:
+      'Ao pesquisar o portal da escola num motor de busca, abres um resultado patrocinado cujo endereço é «portalescolar-acesso.net» em vez do domínio oficial da escola. O que deves fazer?',
+    options: [
+      'Fechar o separador sem introduzir quaisquer dados e aceder apenas pelo endereço oficial guardado nos favoritos.',
+      'Introduzir a palavra-passe uma vez para confirmar se funciona.',
+      'Testar uma palavra-passe inventada cinco vezes seguidas.',
+      'Continuar porque as cores e o logótipo parecem iguais aos da escola.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Páginas falsas imitam perfeitamente o aspeto visual e usam anúncios em motores de busca para capturar credenciais em domínios parecidos.',
+    bestPractice:
+      'Guarda os portais escolares oficiais nos favoritos e verifica sempre o domínio exato na barra de endereços.',
+  },
+  {
+    id: 'med-19',
+    difficulty: 'intermedio',
+    format: 'escolha_multipla',
+    topic: 'Partilha de credenciais',
+    prompt:
+      'Um professor vai estar ausente e precisa que um colega aceda temporariamente aos materiais de uma turma no Moodle. Qual é a abordagem correta?',
+    options: [
+      'Enviar o nome de utilizador e a palavra-passe pessoal por correio eletrónico.',
+      'Deixar a palavra-passe escrita num papel na sala dos professores.',
+      'Pedir à coordenação ou administração da plataforma para conceder permissões na disciplina à conta individual do colega.',
+      'Deixar a sessão aberta num computador da biblioteca.',
+    ],
+    correctIndex: 2,
+    explanation:
+      'As plataformas educativas permitem delegar acesso por permissões em contas individuais sem partilhar credenciais pessoais.',
+    bestPractice:
+      'Utiliza sempre contas nominais e delegação oficial de permissões em vez de partilhar palavras-passe.',
+  },
+  {
+    id: 'med-20',
+    difficulty: 'intermedio',
+    format: 'verdadeiro_falso',
+    topic: 'Gestores de palavras-passe',
+    prompt:
+      'Verdadeiro ou falso: se utilizares um gestor de palavras-passe, basta definir «123456» como frase-passe principal do cofre porque as restantes credenciais já estão guardadas lá dentro.',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 1,
+    explanation:
+      'Falso. A frase-passe principal protege todo o cofre cifrado; se for fraca, todas as credenciais guardadas ficam expostas caso alguém aceda ao cofre.',
+    bestPractice:
+      'Protege o cofre do gestor com uma frase-passe principal longa, única e acompanhada de MFA.',
+  },
 
   // ==========================================
-  // NÍVEL 3 — AVANÇADO (11 questões)
+  // NÍVEL 3 — AVANÇADO (20 questões)
   // ==========================================
   {
     id: 'ava-01',
@@ -692,5 +1004,161 @@ export const CHALLENGE_QUESTION_BANK: readonly ChallengeQuestion[] = [
       'Falso. Contas partilhadas impedem saber quem realizou cada ação, dificultam a revogação de acessos quando alguém sai da equipa e aumentam a exposição das credenciais.',
     bestPractice:
       'Cada pessoa deve aceder com a sua conta individual nominal, com o mínimo de privilégios necessários e MFA ativo.',
+  },
+  {
+    id: 'ava-12',
+    difficulty: 'avancado',
+    format: 'escolha_multipla',
+    topic: 'Autenticação multifator',
+    prompt:
+      'Em serviços compatíveis com chaves físicas FIDO2/WebAuthn, o que acontece se um utilizador tentar autenticar-se num domínio falso parecido com o oficial (ex.: «micros0ft-escola.com»)?',
+    options: [
+      'A chave física recusa responder ao desafio porque a origem criptográfica não coincide com o domínio oficial registado.',
+      'A chave física envia automaticamente a palavra-passe por SMS.',
+      'O navegador corrige o domínio falso para o verdadeiro.',
+      'A chave física desativa o segundo fator para facilitar o acesso.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'O protocolo FIDO2/WebAuthn assina a resposta vinculada à origem exata verificada pelo navegador, bloqueando ataques de phishing baseados em domínios falsos.',
+    bestPractice:
+      'Privilegia autenticação FIDO2/WebAuthn (passkeys ou chaves físicas) em contas administrativas e docentes.',
+  },
+  {
+    id: 'ava-13',
+    difficulty: 'avancado',
+    format: 'decisao',
+    topic: 'Proteção da identidade digital',
+    prompt:
+      'No registo de atividade da tua conta escolar aparece um início de sessão bem-sucedido de madrugada a partir de outro país, sem que tenhas visto qualquer pedido MFA. Que hipótese técnica deve ser investigada primeiro?',
+    options: [
+      'O relógio do computador da sala estava adiantado cinco minutos.',
+      'O ecrã entrou em modo de suspensão durante a aula.',
+      'Possível roubo de cookie/token de sessão ativo ou existência de um método/sessão legado que não exigiu novo desafio MFA.',
+      'A substituição do cabo de ligação ao projetor.',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Cookies de sessão roubados ou protocolos legados sem MFA permitem reutilizar ou contornar a autenticação sem gerar novas notificações no telemóvel.',
+    bestPractice:
+      'Revoga todas as sessões ativas, muda a palavra-passe, desativa protocolos antigos e reporta o registo suspeito à equipa técnica.',
+  },
+  {
+    id: 'ava-14',
+    difficulty: 'avancado',
+    format: 'verdadeiro_falso',
+    topic: 'Fugas de dados',
+    prompt:
+      'Verdadeiro ou falso: depois de mudar a palavra-passe de uma conta invadida, é fundamental encerrar todas as sessões e revogar dispositivos ou tokens ativos para cortar o acesso a sessões já autenticadas.',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 0,
+    explanation:
+      'Verdadeiro. Em muitas plataformas, mudar apenas a palavra-passe não invalida automaticamente sessões ou tokens OAuth já emitidos.',
+    bestPractice:
+      'Num incidente de conta, combina alteração de palavra-passe com revogação global de sessões, tokens e aplicações ligadas.',
+  },
+  {
+    id: 'ava-15',
+    difficulty: 'avancado',
+    format: 'escolha_multipla',
+    topic: 'Criação de palavras-passe seguras',
+    prompt:
+      'Ao analisar a resistência contra ataques offline de força bruta, por que razão o comprimento elevado com aleatoriedade real (entropia) supera regras curtas de complexidade obrigatória?',
+    options: [
+      'Porque palavras curtas não podem conter vogais acentuadas.',
+      'Porque os servidores escolares bloqueiam palavras-passe acima de 10 caracteres.',
+      'Porque a entropia depende apenas do tipo de teclado utilizado.',
+      'Porque cada carácter aleatório adicional multiplica exponencialmente o espaço total de combinações possíveis.',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Enquanto regras previsíveis em 8 caracteres restringem muito as variações usadas pelas pessoas, aumentar o comprimento com aleatoriedade real eleva exponencialmente o custo computacional.',
+    bestPractice:
+      'Prioriza comprimento elevado (14+ caracteres) e geração aleatória real sem fórmulas previsíveis.',
+  },
+  {
+    id: 'ava-16',
+    difficulty: 'avancado',
+    format: 'decisao',
+    topic: 'Gestores de palavras-passe',
+    prompt:
+      'Vais configurar pela primeira vez a frase-passe principal do cofre do teu gestor de palavras-passe. Que prática garante simultaneamente segurança elevada e prevenção contra esquecimento definitivo?',
+    options: [
+      'Usar a tua data de nascimento para nunca falhar.',
+      'Escolher uma frase-passe única e longa (5+ palavras aleatórias memorizadas), guardar uma cópia de emergência em local físico seguro e proteger a conta com MFA.',
+      'Guardar a frase-passe principal num ficheiro de texto no ambiente de trabalho.',
+      'Partilhar a frase-passe principal num grupo de mensagens para referência rápida.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'A frase-passe principal não pode ser recuperada se a perderes num cofre cifrado; combiná-la com memorização e cópia física segura evita bloqueio definitivo sem enfraquecer a cifra.',
+    bestPractice:
+      'Cria uma frase-passe principal forte e exclusiva, protege o acesso ao cofre com MFA e mantém cópia de emergência offline segura.',
+  },
+  {
+    id: 'ava-17',
+    difficulty: 'avancado',
+    format: 'verdadeiro_falso',
+    topic: 'Autenticação multifator',
+    prompt:
+      'Verdadeiro ou falso: se um utilizador tiver registado apenas uma chave física de segurança e a perder sem códigos de reserva nem segunda chave, conseguirá sempre recuperar a conta em segundos clicando em «Esqueci-me da chave» sem validação adicional.',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 1,
+    explanation:
+      'Falso. Se fosse trivial contornar o segundo fator com um clique, o MFA perderia eficácia; sem chave de reserva ou códigos de recuperação, a recuperação exige validação rigorosa ou intervenção administrativa.',
+    bestPractice:
+      'Configura sempre uma segunda chave de reserva ou guarda os códigos de recuperação em local seguro e separado.',
+  },
+  {
+    id: 'ava-18',
+    difficulty: 'avancado',
+    format: 'escolha_multipla',
+    topic: 'Recuperação segura de contas',
+    prompt:
+      'Qual é a principal fragilidade das perguntas de segurança tradicionais («Onde nasceste?», «Qual foi a tua primeira escola?») face a códigos de reserva cifrados ou reposição validada?',
+    options: [
+      'Exigem ligação por fibra ótica para funcionar.',
+      'Impedem o utilizador de alterar a palavra-passe posteriormente.',
+      'Baseiam-se em factos estáticos frequentemente expostos em redes sociais, registos públicos ou engenharia social.',
+      'Ocupam demasiado espaço na memória do navegador.',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Respostas biográficas não são verdadeiramente secretas nem podem ser facilmente substituídas, tornando-as vulneráveis a pesquisa aberta e engenharia social.',
+    bestPractice:
+      'Substitui perguntas biográficas por códigos de reserva cifrados, segundo fator ou canais administrativos verificados.',
+  },
+  {
+    id: 'ava-19',
+    difficulty: 'avancado',
+    format: 'decisao',
+    topic: 'Partilha de credenciais',
+    prompt:
+      'Um técnico externo solicita por e-mail as credenciais da conta de administrador da plataforma escolar para «realizar testes rápidos de compatibilidade». Como proceder segundo o princípio do menor privilégio?',
+    options: [
+      'Nunca entregar credenciais de administrador; confirmar a autorização pela direção e criar uma conta temporária dedicada apenas com as permissões estritamente necessárias e prazo de expiração.',
+      'Enviar a palavra-passe de administrador por e-mail e pedir para apagar a mensagem depois.',
+      'Desativar o MFA da conta de administrador durante uma semana.',
+      'Criar uma conta sem palavra-passe partilhada por toda a equipa externa.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Partilhar contas administrativas elimina a rastreabilidade e concede acesso total desnecessário; acessos externos devem ser nominais, mínimos e temporários.',
+    bestPractice:
+      'Aplica o princípio do menor privilégio com contas nominais temporárias e revogação imediata após a intervenção.',
+  },
+  {
+    id: 'ava-20',
+    difficulty: 'avancado',
+    format: 'verdadeiro_falso',
+    topic: 'Proteção da identidade digital',
+    prompt:
+      'Verdadeiro ou falso: instalar apenas extensões de navegador provenientes de fontes confiáveis e com o mínimo de permissões reduz o risco de leitura indevida de formulários de autenticação ou cookies de sessão.',
+    options: ['Verdadeiro', 'Falso'],
+    correctIndex: 0,
+    explanation:
+      'Verdadeiro. Extensões com permissão de leitura em todas as páginas podem aceder a palavras-passe introduzidas e cookies de sessão ativos no navegador.',
+    bestPractice:
+      'Audita periodicamente as extensões instaladas, remove as desnecessárias e limita permissões aos sites indispensáveis.',
   },
 ];

@@ -5,12 +5,14 @@ import { CHALLENGE_QUESTION_BANK } from '../data/fortalezaData';
 import { generateWorksheetDocxBlob } from './worksheetDocx';
 import {
   buildWorksheetFilename,
+  buildWorksheetPdfFilename,
   clampQuestionCountToBank,
   generateExerciseWorksheet,
   getMaxAvailableCount,
   getOptionLetter,
   getSelectableQuestionCounts,
 } from './worksheetLogic';
+import { generateWorksheetPdfBlob } from './worksheetPdf';
 
 /**
  * Lê entradas de um ficheiro ZIP (.docx OOXML) em memória usando apenas node:zlib,
@@ -66,29 +68,39 @@ function readZipEntries(buffer: Buffer): Record<string, string> {
 }
 
 test('worksheet selectable question counts respect available questions per difficulty', () => {
-  assert.equal(getMaxAvailableCount(CHALLENGE_QUESTION_BANK, 'iniciado'), 11);
-  assert.equal(getMaxAvailableCount(CHALLENGE_QUESTION_BANK, 'intermedio'), 11);
-  assert.equal(getMaxAvailableCount(CHALLENGE_QUESTION_BANK, 'avancado'), 11);
-  assert.equal(getMaxAvailableCount(CHALLENGE_QUESTION_BANK, 'misto'), 33);
+  assert.equal(getMaxAvailableCount(CHALLENGE_QUESTION_BANK, 'iniciado'), 20);
+  assert.equal(getMaxAvailableCount(CHALLENGE_QUESTION_BANK, 'intermedio'), 20);
+  assert.equal(getMaxAvailableCount(CHALLENGE_QUESTION_BANK, 'avancado'), 20);
+  assert.equal(getMaxAvailableCount(CHALLENGE_QUESTION_BANK, 'misto'), 60);
+
+  const ids = new Set(CHALLENGE_QUESTION_BANK.map((q) => q.id));
+  assert.equal(ids.size, 60);
+  for (const q of CHALLENGE_QUESTION_BANK) {
+    assert.ok(q.prompt.trim().length > 0);
+    assert.ok(q.explanation.trim().length > 0);
+    assert.ok(q.bestPractice.trim().length > 0);
+    assert.ok(q.correctIndex >= 0 && q.correctIndex < q.options.length);
+  }
 
   const initOptions = getSelectableQuestionCounts(CHALLENGE_QUESTION_BANK, 'iniciado');
   assert.deepEqual(
     initOptions.filter((o) => o.available).map((o) => o.count),
-    [5, 10],
+    [5, 10, 15, 20],
   );
   assert.deepEqual(
     initOptions.filter((o) => !o.available).map((o) => o.count),
-    [15, 20, 25, 30],
+    [30, 60],
   );
 
   const mistoOptions = getSelectableQuestionCounts(CHALLENGE_QUESTION_BANK, 'misto');
   assert.deepEqual(
     mistoOptions.filter((o) => o.available).map((o) => o.count),
-    [5, 10, 15, 20, 25, 30],
+    [5, 10, 15, 20, 30, 60],
   );
 
-  assert.equal(clampQuestionCountToBank(25, CHALLENGE_QUESTION_BANK, 'avancado'), 10);
-  assert.equal(clampQuestionCountToBank(25, CHALLENGE_QUESTION_BANK, 'misto'), 25);
+  assert.equal(clampQuestionCountToBank(30, CHALLENGE_QUESTION_BANK, 'avancado'), 20);
+  assert.equal(clampQuestionCountToBank(60, CHALLENGE_QUESTION_BANK, 'avancado'), 20);
+  assert.equal(clampQuestionCountToBank(60, CHALLENGE_QUESTION_BANK, 'misto'), 60);
 });
 
 test('generateExerciseWorksheet selects unique questions matching difficulty and sequential numbers', () => {
@@ -110,14 +122,14 @@ test('generateExerciseWorksheet selects unique questions matching difficulty and
 
   const mistoWorksheet = generateExerciseWorksheet(CHALLENGE_QUESTION_BANK, {
     difficulty: 'misto',
-    questionCount: 25,
+    questionCount: 60,
     includeSolutions: false,
   });
-  assert.equal(mistoWorksheet.items.length, 25);
-  assert.equal(new Set(mistoWorksheet.items.map((item) => item.question.id)).size, 25);
+  assert.equal(mistoWorksheet.items.length, 60);
+  assert.equal(new Set(mistoWorksheet.items.map((item) => item.question.id)).size, 60);
   assert.equal(
     buildWorksheetFilename(mistoWorksheet),
-    'ficha-exercicios-fortaleza-digital-misto-25q.docx',
+    'ficha-exercicios-fortaleza-digital-misto-60q.docx',
   );
 });
 
@@ -190,4 +202,31 @@ test('generateWorksheetDocxBlob omits solutions page when includeSolutions is fa
   const docXml = xmlEntries['word/document.xml'];
   assert.ok(!docXml.includes('Soluções e Justificações'));
   assert.ok(!docXml.includes('<w:pageBreakBefore/>'));
+});
+
+test('generateWorksheetPdfBlob builds a valid A4 PDF with separate solutions pages', async () => {
+  const withSolutions = generateExerciseWorksheet(CHALLENGE_QUESTION_BANK, {
+    difficulty: 'iniciado',
+    questionCount: 10,
+    includeSolutions: true,
+  });
+  assert.equal(
+    buildWorksheetPdfFilename(withSolutions),
+    'ficha-exercicios-fortaleza-digital-iniciado-10q.pdf',
+  );
+
+  const pdfBlob = await generateWorksheetPdfBlob(withSolutions);
+  assert.ok(pdfBlob.size > 10000);
+  const pdfBytes = Buffer.from(await pdfBlob.arrayBuffer());
+  assert.equal(pdfBytes.subarray(0, 5).toString('ascii'), '%PDF-');
+  const pdfAscii = pdfBytes.toString('latin1');
+  // A4 in PDF points is ~595.28 x 841.89
+  assert.match(pdfAscii, /595\.2[78]\d*\s+841\.8[89]\d*/);
+
+  const withoutSolutions = { ...withSolutions, includeSolutions: false };
+  const pdfNoSolBlob = await generateWorksheetPdfBlob(withoutSolutions);
+  const noSolAscii = Buffer.from(await pdfNoSolBlob.arrayBuffer()).toString('latin1');
+  const pagesWithSol = (pdfAscii.match(/\/Type\s*\/Page\b/g) ?? []).length;
+  const pagesWithoutSol = (noSolAscii.match(/\/Type\s*\/Page\b/g) ?? []).length;
+  assert.ok(pagesWithSol > pagesWithoutSol);
 });

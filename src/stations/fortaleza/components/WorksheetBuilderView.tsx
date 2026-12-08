@@ -18,6 +18,7 @@ import type {
 import { generateWorksheetDocxBlob } from '../logic/worksheetDocx';
 import {
   buildWorksheetFilename,
+  buildWorksheetPdfFilename,
   clampQuestionCountToBank,
   generateExerciseWorksheet,
   getMaxAvailableCount,
@@ -26,6 +27,8 @@ import {
   getWorksheetDifficultyLabel,
   getWorksheetFormatLabel,
 } from '../logic/worksheetLogic';
+import { generateWorksheetPdfBlob } from '../logic/worksheetPdf';
+import { WorksheetPrintTemplate } from './WorksheetPrintTemplate';
 
 interface WorksheetBuilderViewProps {
   onBackToChallenge: () => void;
@@ -54,7 +57,7 @@ const WORKSHEET_DIFFICULTY_OPTIONS: readonly {
   {
     id: 'misto',
     title: 'Misto',
-    description: 'Combina questões dos três níveis para fichas até 30 questões.',
+    description: 'Combina questões dos três níveis para fichas até 60 questões.',
   },
 ];
 
@@ -66,7 +69,9 @@ export function WorksheetBuilderView({ onBackToChallenge }: WorksheetBuilderView
   });
   const [worksheet, setWorksheet] = useState<GeneratedWorksheet | null>(null);
   const [isExportingDocx, setIsExportingDocx] = useState<boolean>(false);
+  const [isExportingPdf, setIsExportingPdf] = useState<boolean>(false);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [exportNotice, setExportNotice] = useState<string | null>(null);
   const previewRef = useRef<HTMLDivElement | null>(null);
 
   const maxAvailable = getMaxAvailableCount(CHALLENGE_QUESTION_BANK, config.difficulty);
@@ -109,6 +114,7 @@ export function WorksheetBuilderView({ onBackToChallenge }: WorksheetBuilderView
 
   const handleGenerateWorksheet = () => {
     setExportError(null);
+    setExportNotice(null);
     const isFirstGeneration = worksheet === null;
     const nextWorksheet = generateExerciseWorksheet(CHALLENGE_QUESTION_BANK, config);
     setWorksheet(nextWorksheet);
@@ -119,32 +125,78 @@ export function WorksheetBuilderView({ onBackToChallenge }: WorksheetBuilderView
     }
   };
 
+  const triggerBlobDownload = (blob: Blob, filename: string) => {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   const handleDownloadDocx = async () => {
     if (!worksheet || isExportingDocx) return;
     setIsExportingDocx(true);
     setExportError(null);
+    setExportNotice(null);
     try {
       const blob = await generateWorksheetDocxBlob(worksheet);
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = url;
-      anchor.download = buildWorksheetFilename(worksheet);
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      triggerBlobDownload(blob, buildWorksheetFilename(worksheet));
     } catch {
       setExportError(
-        'Não foi possível gerar o documento Word (.docx). Tenta novamente ou utiliza a opção de impressão em PDF.',
+        'Não foi possível gerar o documento Word (.docx). Tenta novamente ou descarrega a versão em PDF.',
       );
     } finally {
       setIsExportingDocx(false);
     }
   };
 
+  const handleDownloadPdf = async (fallbackNotice?: string) => {
+    if (!worksheet || isExportingPdf) return;
+    setIsExportingPdf(true);
+    setExportError(null);
+    setExportNotice(null);
+    try {
+      const blob = await generateWorksheetPdfBlob(worksheet);
+      triggerBlobDownload(blob, buildWorksheetPdfFilename(worksheet));
+      if (fallbackNotice) {
+        setExportNotice(fallbackNotice);
+      }
+    } catch {
+      setExportError(
+        'Não foi possível gerar o documento PDF (.pdf). Tenta novamente ou utiliza a exportação em Word (.docx).',
+      );
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
+
   const handlePrint = () => {
     if (!worksheet) return;
-    window.print();
+    setExportError(null);
+    setExportNotice(null);
+
+    let printDialogOpened = false;
+    const handleBeforePrint = () => {
+      printDialogOpened = true;
+    };
+
+    window.addEventListener('beforeprint', handleBeforePrint, { once: true });
+    try {
+      window.print();
+    } catch {
+      printDialogOpened = false;
+    } finally {
+      window.removeEventListener('beforeprint', handleBeforePrint);
+    }
+
+    if (!printDialogOpened) {
+      void handleDownloadPdf(
+        'A janela de impressão do navegador foi bloqueada neste ambiente embebido; o ficheiro PDF A4 foi gerado e descarregado diretamente.',
+      );
+    }
   };
 
   return (
@@ -248,12 +300,28 @@ export function WorksheetBuilderView({ onBackToChallenge }: WorksheetBuilderView
               );
             })}
           </div>
-          {hasLimitedCount && (
-            <p className="text-xs text-slate-600 dark:text-slate-400">
-              O nível <strong className="font-semibold text-slate-800 dark:text-slate-200">{getWorksheetDifficultyLabel(config.difficulty)}</strong> dispõe de{' '}
-              {maxAvailable} questões no banco local (máximo de 10 questões nesta escala). Para gerar fichas com 15, 20, 25 ou 30 questões, seleciona o nível <strong className="font-semibold text-slate-800 dark:text-slate-200">Misto</strong>.
-            </p>
-          )}
+          {hasLimitedCount && (() => {
+            const availableCounts = countOptions.filter((opt) => opt.available).map((opt) => opt.count);
+            const unavailableCounts = countOptions
+              .filter((opt) => !opt.available)
+              .map((opt) => opt.count);
+            const maxScaleCount = availableCounts[availableCounts.length - 1] ?? maxAvailable;
+            const unavailableLabel =
+              unavailableCounts.length > 1
+                ? `${unavailableCounts.slice(0, -1).join(', ')} ou ${unavailableCounts[unavailableCounts.length - 1]}`
+                : String(unavailableCounts[0] ?? '');
+
+            return (
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                O nível{' '}
+                <strong className="font-semibold text-slate-800 dark:text-slate-200">
+                  {getWorksheetDifficultyLabel(config.difficulty)}
+                </strong>{' '}
+                dispõe de {maxAvailable} questões no banco local (máximo de {maxScaleCount} questões nesta escala). Para gerar fichas com {unavailableLabel} questões, seleciona o nível{' '}
+                <strong className="font-semibold text-slate-800 dark:text-slate-200">Misto</strong>.
+              </p>
+            );
+          })()}
         </fieldset>
 
         {/* Step 3: Solutions Toggle */}
@@ -337,13 +405,24 @@ export function WorksheetBuilderView({ onBackToChallenge }: WorksheetBuilderView
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                disabled={isExportingPdf}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold hover:bg-slate-800 dark:hover:bg-white disabled:opacity-60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
               >
                 <Printer className="w-4 h-4" aria-hidden="true" />
-                <span>Imprimir / Guardar em PDF</span>
+                <span>{isExportingPdf ? 'A gerar PDF (.pdf)...' : 'Imprimir / Guardar em PDF'}</span>
               </button>
             </div>
           </div>
+
+          {exportNotice && (
+            <div
+              data-no-print="true"
+              role="status"
+              className="rounded-xl border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 px-4 py-3 text-xs sm:text-sm text-sky-900 dark:text-sky-200"
+            >
+              {exportNotice}
+            </div>
+          )}
 
           {exportError && (
             <div
@@ -355,9 +434,10 @@ export function WorksheetBuilderView({ onBackToChallenge }: WorksheetBuilderView
             </div>
           )}
 
-          {/* Printable & Word-synchronized Paper Sheet Preview */}
+          {/* Printable & Word-synchronized Paper Sheet Preview (screen only; print uses dedicated A4 template) */}
           <article
             data-worksheet-sheet="true"
+            data-no-print="true"
             aria-label="Pré-visualização da Ficha de Exercícios"
             className="bg-white text-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 sm:p-10 shadow-sm max-w-4xl mx-auto space-y-6"
           >
@@ -515,6 +595,9 @@ export function WorksheetBuilderView({ onBackToChallenge }: WorksheetBuilderView
               </section>
             )}
           </article>
+
+          {/* Dedicated A4 Print / PDF template (hidden on screen, active in @media print) */}
+          <WorksheetPrintTemplate worksheet={worksheet} />
         </div>
       )}
     </div>

@@ -112,3 +112,7 @@ export function generateExerciseWorksheet(
 export function buildWorksheetFilename(worksheet: GeneratedWorksheet): string {
   return `ficha-exercicios-fortaleza-digital-${worksheet.difficulty}-${worksheet.questionCount}q.docx`;
 }
+
+export function buildWorksheetPdfFilename(worksheet: GeneratedWorksheet): string {
+  return `ficha-exercicios-fortaleza-digital-${worksheet.difficulty}-${worksheet.questionCount}q.pdf`;
+}

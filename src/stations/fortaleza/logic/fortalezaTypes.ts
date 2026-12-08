@@ -97,7 +97,7 @@ export interface ChallengeSummary {
 
 export type WorksheetDifficulty = ChallengeDifficulty | 'misto';
 
-export const WORKSHEET_QUESTION_COUNT_OPTIONS = [5, 10, 15, 20, 25, 30] as const;
+export const WORKSHEET_QUESTION_COUNT_OPTIONS = [5, 10, 15, 20, 30, 60] as const;
 
 export type WorksheetQuestionCountOption = (typeof WORKSHEET_QUESTION_COUNT_OPTIONS)[number];
 

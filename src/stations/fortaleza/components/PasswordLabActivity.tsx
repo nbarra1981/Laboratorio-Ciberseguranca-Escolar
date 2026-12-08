@@ -85,11 +85,15 @@ export function PasswordLabActivity() {
   const strengthTheme = getStrengthTheme(analysis.level);
   const StrengthIcon = strengthTheme.Icon;
 
+  const hasSelectedCharSet =
+    includeUpper || includeLower || includeDigits || includeSymbols;
+
   const activeExample = FICTIONAL_PASSWORD_EXAMPLES.find(
     (ex) => ex.value === fictionalInput,
   );
 
   const handleGenerateRandomPassword = () => {
+    if (!hasSelectedCharSet) return;
     const next = generateCryptoPassword({
       length: pwLength,
       includeUpper,
@@ -437,7 +441,10 @@ export function PasswordLabActivity() {
               />
             </div>
 
-            <fieldset className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
+            <fieldset
+              aria-describedby={!hasSelectedCharSet ? 'pw-charset-error' : undefined}
+              className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5"
+            >
               <legend className="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                 Tipos de caracteres
               </legend>
@@ -479,9 +486,28 @@ export function PasswordLabActivity() {
               </label>
             </fieldset>
 
+            {!hasSelectedCharSet && (
+              <p
+                id="pw-charset-error"
+                role="alert"
+                className="flex items-start gap-2 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 px-3 py-2.5 text-xs font-medium text-amber-950 dark:text-amber-100"
+              >
+                <AlertTriangle
+                  className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>
+                  Seleciona pelo menos um tipo de caracteres (maiúsculas, minúsculas, algarismos ou símbolos) para gerar uma palavra-passe.
+                </span>
+              </p>
+            )}
+
             <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3.5 min-h-[54px] flex items-center justify-between gap-2">
               <span className="font-mono text-sm text-slate-900 dark:text-slate-100 break-all">
-                {generatedPassword || 'Prime «Gerar» para criar uma palavra-passe fictícia aleatória.'}
+                {generatedPassword ||
+                  (!hasSelectedCharSet
+                    ? 'Seleciona pelo menos um conjunto de caracteres acima para gerar uma palavra-passe.'
+                    : 'Prime «Gerar» para criar uma palavra-passe fictícia aleatória.')}
               </span>
             </div>
           </div>
@@ -490,8 +516,9 @@ export function PasswordLabActivity() {
             <button
               type="button"
               onClick={handleGenerateRandomPassword}
+              disabled={!hasSelectedCharSet}
               aria-label="Gerar palavra-passe aleatória"
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-sky-700 dark:bg-sky-600 text-white text-sm font-semibold hover:bg-sky-800 dark:hover:bg-sky-500 disabled:opacity-45 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
             >
               <RefreshCw className="w-4 h-4" aria-hidden="true" />
               <span>Gerar</span>

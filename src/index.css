@@ -70,51 +70,371 @@
   }
 }
 
-@page {
+/* Dedicated A4 print template hidden on screen */
+.worksheet-print-only {
+  display: none;
+}
+
+@page worksheet-a4 {
   size: A4 portrait;
-  margin: 16mm;
+  margin: 18mm 15mm 18mm 15mm;
+  @top-left {
+    content: "Laboratório de Cibersegurança Escolar · Estação 4";
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+  @top-right {
+    content: "A Fortaleza Digital — Ficha de Exercícios";
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+  @bottom-left {
+    content: "Documento pedagógico para impressão em papel";
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 8pt;
+    color: #475569;
+  }
+  @bottom-right {
+    content: "Página " counter(page) " de " counter(pages);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    color: #334155;
+  }
 }
 
 @media print {
-  body.worksheet-print-mode {
+  html:has(body.worksheet-print-mode),
+  html.dark:has(body.worksheet-print-mode) {
+    color-scheme: light !important;
     background: #ffffff !important;
     color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
   }
 
+  body.worksheet-print-mode {
+    page: worksheet-a4;
+  }
+
+  body.worksheet-print-mode,
+  body.worksheet-print-mode #root,
+  body.worksheet-print-mode #root > div,
+  body.worksheet-print-mode main,
+  body.worksheet-print-mode main > div,
+  body.worksheet-print-mode main > div > div {
+    display: block !important;
+    position: static !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Exclui todos os elementos de navegação e interação da aplicação web */
   body.worksheet-print-mode #root > div > header,
   body.worksheet-print-mode #root > div > footer,
-  body.worksheet-print-mode #root > div > main nav,
-  body.worksheet-print-mode [data-no-print="true"] {
+  body.worksheet-print-mode main nav,
+  body.worksheet-print-mode [data-no-print="true"],
+  body.worksheet-print-mode [role="dialog"] {
     display: none !important;
   }
 
-  body.worksheet-print-mode main {
-    max-width: none !important;
-    padding: 0 !important;
+  /* Ativa exclusivamente o modelo de impressão A4 */
+  body.worksheet-print-mode .worksheet-print-only {
+    display: block !important;
     margin: 0 !important;
-  }
-
-  body.worksheet-print-mode [data-worksheet-sheet="true"] {
-    box-shadow: none !important;
-    border: none !important;
-    border-radius: 0 !important;
     padding: 0 !important;
-    max-width: none !important;
-    background: #ffffff !important;
+    font-family: var(--font-sans);
+    font-size: 10pt;
+    line-height: 1.42;
     color: #0f172a !important;
+    background: #ffffff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
-  body.worksheet-print-mode .worksheet-page-break {
-    break-before: page;
-    page-break-before: always;
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-    border-top: none !important;
-  }
-
-  body.worksheet-print-mode .worksheet-question-block {
+  .worksheet-print-header {
+    border-bottom: 1.5pt solid #0f172a;
+    padding-bottom: 4mm;
+    margin-bottom: 5mm;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .worksheet-print-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6mm;
+    margin-bottom: 3.5mm;
+  }
+
+  .worksheet-print-kicker {
+    margin: 0 0 1mm 0;
+    font-size: 8.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0369a1;
+  }
+
+  .worksheet-print-title {
+    margin: 0 0 1mm 0;
+    font-family: var(--font-display);
+    font-size: 18pt;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #020617;
+  }
+
+  .worksheet-print-subtitle {
+    margin: 0;
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .worksheet-print-meta-box {
+    border: 1pt solid #0369a1;
+    border-radius: 2mm;
+    padding: 2mm 3.5mm;
+    font-size: 9pt;
+    line-height: 1.35;
+    color: #0c4a6e;
+    background: #f0f9ff;
+    white-space: nowrap;
+  }
+
+  .worksheet-print-student-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8mm;
+    border: 0.75pt solid #64748b;
+    border-radius: 2mm;
+    padding: 2.5mm 3.5mm;
+    margin-bottom: 3mm;
+    font-size: 9.5pt;
+  }
+
+  .worksheet-print-student-name {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 2mm;
+  }
+
+  .worksheet-print-student-date {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 2mm;
+  }
+
+  .worksheet-print-field-label {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .worksheet-print-field-line {
+    flex: 1 1 auto;
+    display: inline-block;
+    border-bottom: 0.75pt solid #475569;
+    min-width: 55mm;
+    height: 3.5mm;
+  }
+
+  .worksheet-print-date-placeholder {
+    display: inline-block;
+    border-bottom: 0.75pt solid #475569;
+    padding: 0 2mm;
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  .worksheet-print-instructions {
+    margin: 0;
+    padding: 2mm 3mm;
+    border-left: 2.5pt solid #0369a1;
+    background: #f8fafc;
+    font-size: 9pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+
+  .worksheet-print-questions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .worksheet-print-question-item {
+    display: block;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding: 0 0 3.5mm 0;
+    margin: 0 0 4mm 0;
+  }
+
+  .worksheet-print-question-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .worksheet-print-question-head {
+    margin-bottom: 2mm;
+  }
+
+  .worksheet-print-question-prompt {
+    margin: 0 0 0.8mm 0;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #020617;
+  }
+
+  .worksheet-print-question-num {
+    color: #0369a1;
+    font-weight: 700;
+  }
+
+  .worksheet-print-question-meta {
+    margin: 0;
+    padding-left: 4.5mm;
+    font-size: 8.2pt;
+    color: #475569;
+  }
+
+  .worksheet-print-options {
+    list-style: none;
+    margin: 0 0 2.5mm 0;
+    padding: 0 0 0 4.5mm;
+  }
+
+  .worksheet-print-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.2mm;
+    margin-bottom: 1.1mm;
+    font-size: 9.5pt;
+    line-height: 1.35;
+    color: #0f172a;
+  }
+
+  .worksheet-print-checkbox {
+    display: inline-block;
+    width: 3.4mm;
+    height: 3.4mm;
+    margin-top: 0.7mm;
+    border: 0.85pt solid #1e293b;
+    border-radius: 0.5mm;
+    flex-shrink: 0;
+  }
+
+  .worksheet-print-answer-box {
+    margin-left: 4.5mm;
+    border: 0.65pt dashed #64748b;
+    border-radius: 1.5mm;
+    padding: 2mm 3mm;
+    background: #fafafa;
+  }
+
+  .worksheet-print-answer-top {
+    display: flex;
+    align-items: center;
+    gap: 6mm;
+    font-size: 8.5pt;
+    color: #334155;
+    margin-bottom: 2mm;
+  }
+
+  .worksheet-print-short-line {
+    display: inline-block;
+    width: 18mm;
+    border-bottom: 0.75pt solid #475569;
+    vertical-align: baseline;
+  }
+
+  .worksheet-print-writing-line {
+    height: 4.8mm;
+    border-bottom: 0.6pt solid #94a3b8;
+  }
+
+  /* Secção de soluções obrigatoriamente em página separada */
+  .worksheet-print-solutions-section {
+    display: block;
+    break-before: page;
+    page-break-before: always;
+    margin: 0;
+    padding: 0;
+  }
+
+  .worksheet-print-solutions-header {
+    border-bottom: 1.5pt solid #0f172a;
+    padding-bottom: 3mm;
+    margin-bottom: 4.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .worksheet-print-solutions-title {
+    margin: 0 0 1mm 0;
+    font-family: var(--font-display);
+    font-size: 15pt;
+    font-weight: 700;
+    color: #020617;
+  }
+
+  .worksheet-print-solutions-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .worksheet-print-solution-item {
+    display: block;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding: 0 0 3mm 0;
+    margin: 0 0 3mm 0;
+  }
+
+  .worksheet-print-solution-item:last-child {
+    border-bottom: none;
+  }
+
+  .worksheet-print-solution-answer {
+    margin: 0 0 1mm 0;
+    font-size: 10pt;
+    font-weight: 700;
+    color: #020617;
+  }
+
+  .worksheet-print-solution-text {
+    margin: 0 0 0.8mm 0;
+    font-size: 9.2pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+
+  .worksheet-print-solution-practice {
+    margin: 0;
+    font-size: 9pt;
+    line-height: 1.35;
+    color: #0f766e;
   }
 }
 

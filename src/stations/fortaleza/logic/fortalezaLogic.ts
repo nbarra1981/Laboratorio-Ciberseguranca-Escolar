@@ -258,7 +258,10 @@ export function analyzeFictionalPassword(rawPassword: string): PasswordAnalysisR
   const hasDigit = /\d/.test(pw);
   const hasSymbol = /[^a-zA-Z0-9çÇáàâãéêíóôõúÁÀÂÃÉÊÍÓÔÕÚ\s]/.test(pw);
 
-  if (length === 0) {
+  const trimmedLength = pw.trim().length;
+
+  if (trimmedLength === 0) {
+    const isWhitespaceOnly = length > 0;
     return {
       level: 'muito_fraca',
       label: 'Muito fraca',
@@ -268,12 +271,20 @@ export function analyzeFictionalPassword(rawPassword: string): PasswordAnalysisR
       hasLower: false,
       hasDigit: false,
       hasSymbol: false,
-      issues: ['Ainda não foi introduzida qualquer palavra-passe fictícia para análise.'],
+      issues: [
+        isWhitespaceOnly
+          ? 'A entrada contém apenas espaços em branco ou tabulações e é considerada vazia ou inválida.'
+          : 'Ainda não foi introduzida qualquer palavra-passe fictícia para análise.',
+      ],
       suggestions: [
-        'Escreve uma palavra-passe fictícia ou experimenta os exemplos e geradores disponíveis.',
+        isWhitespaceOnly
+          ? 'Introduz caracteres válidos (letras, algarismos, símbolos ou várias palavras reais separadas por hífen ou espaço).'
+          : 'Escreve uma palavra-passe fictícia ou experimenta os exemplos e geradores disponíveis.',
       ],
       stepByStep: [
-        '1. Introduz uma combinação fictícia ou gera uma frase-passe para observar como o comprimento e a imprevisibilidade influenciam a robustez.',
+        isWhitespaceOnly
+          ? '1. Entrada inválida ou vazia: combinações constituídas apenas por espaços em branco ou tabulações não contêm caracteres úteis e não são aceites como palavra-passe válida, independentemente do comprimento.'
+          : '1. Introduz uma combinação fictícia ou gera uma frase-passe para observar como o comprimento e a imprevisibilidade influenciam a robustez.',
       ],
     };
   }
@@ -292,26 +303,33 @@ export function analyzeFictionalPassword(rawPassword: string): PasswordAnalysisR
   const wordSeparators = pw.trim().split(/[\s\-_.]+/).filter((part) => part.length >= 3);
   const looksLikeMultiWordPassphrase = wordSeparators.length >= 3 && length >= 16;
 
+  const formatCharCount = (count: number) =>
+    `${count} ${count === 1 ? 'caráter' : 'caracteres'}`;
+  const formatDistinctCharCount = (count: number) =>
+    `${count} ${count === 1 ? 'caráter distinto' : 'caracteres distintos'}`;
+  const formatPositionCount = (count: number) =>
+    `${count} ${count === 1 ? 'posição' : 'posições'}`;
+
   // Step 1: Length assessment
   if (length < 8) {
-    issues.push(`Comprimento muito reduzido (${length} caracteres).`);
+    issues.push(`Comprimento muito reduzido (${formatCharCount(length)}).`);
     suggestions.push('Aumenta o comprimento para pelo menos 12 a 16 caracteres.');
     stepByStep.push(
-      `1. Comprimento (${length} caracteres): abaixo de 8 caracteres existem muito poucas combinações possíveis, mesmo com símbolos.`,
+      `1. Comprimento (${formatCharCount(length)}): abaixo de 8 caracteres existem muito poucas combinações possíveis, mesmo com símbolos.`,
     );
   } else if (length < 12) {
-    issues.push(`Comprimento curto (${length} caracteres) para contas importantes.`);
+    issues.push(`Comprimento curto (${formatCharCount(length)}) para contas importantes.`);
     suggestions.push('Prefere palavras-passe ou frases-passe com 14 ou mais caracteres.');
     stepByStep.push(
-      `1. Comprimento (${length} caracteres): é um ponto de partida, mas ainda fica aquém do recomendado para contas escolares ou de correio eletrónico.`,
+      `1. Comprimento (${formatCharCount(length)}): é um ponto de partida, mas ainda fica aquém do recomendado para contas escolares ou de correio eletrónico.`,
     );
   } else if (length < 16) {
     stepByStep.push(
-      `1. Comprimento (${length} caracteres): bom comprimento base; acima de 15 caracteres a proteção contra tentativas automáticas cresce de forma significativa.`,
+      `1. Comprimento (${formatCharCount(length)}): bom comprimento base; acima de 15 caracteres a proteção contra tentativas automáticas cresce de forma significativa.`,
     );
   } else {
     stepByStep.push(
-      `1. Comprimento (${length} caracteres): excelente comprimento, fator determinante para resistir a ataques por força bruta.`,
+      `1. Comprimento (${formatCharCount(length)}): excelente comprimento, fator determinante para resistir a ataques por força bruta.`,
     );
   }
 
@@ -343,14 +361,18 @@ export function analyzeFictionalPassword(rawPassword: string): PasswordAnalysisR
   }
 
   if (hasRepetition || uniqueChars <= Math.max(2, Math.floor(length / 3))) {
-    issues.push('Apresenta elevada repetição de caracteres ou blocos iguais.');
+    issues.push(
+      length === 1
+        ? 'Apresenta variedade mínima (apenas 1 caráter distinto).'
+        : 'Apresenta elevada repetição de caracteres ou blocos iguais.',
+    );
     suggestions.push('Usa maior variedade e evita repetir letras, algarismos ou sílabas seguidas.');
     stepByStep.push(
-      `4. Repetição e variedade: apenas ${uniqueChars} caracteres distintos em ${length} posições reduzem a imprevisibilidade.`,
+      `4. Repetição e variedade: apenas ${formatDistinctCharCount(uniqueChars)} em ${formatPositionCount(length)} ${uniqueChars === 1 ? 'reduz' : 'reduzem'} a imprevisibilidade.`,
     );
   } else {
     stepByStep.push(
-      `4. Repetição e variedade: ${uniqueChars} caracteres distintos distribuídos ao longo da palavra-passe.`,
+      `4. Repetição e variedade: ${formatDistinctCharCount(uniqueChars)} ${uniqueChars === 1 ? 'distribuído' : 'distribuídos'} ao longo da palavra-passe.`,
     );
   }
 
@@ -384,8 +406,13 @@ export function analyzeFictionalPassword(rawPassword: string): PasswordAnalysisR
       '5. Estrutura de frase-passe: combinar várias palavras independentes oferece comprimento elevado sem dificultar a memorização.',
     );
   } else {
+    const classCount = estimateUniqueClasses(pw);
     stepByStep.push(
-      `5. Diversidade de conjuntos: ${estimateUniqueClasses(pw)} tipo(s) de caracteres presentes — úteis quando somados ao comprimento e à aleatoriedade.`,
+      `5. Diversidade de conjuntos: ${classCount} ${
+        classCount === 1
+          ? 'tipo de caráter presente — útil quando somado'
+          : 'tipos de caracteres presentes — úteis quando somados'
+      } ao comprimento e à aleatoriedade.`,
     );
   }
 
@@ -442,6 +469,9 @@ export function analyzeFictionalPassword(rawPassword: string): PasswordAnalysisR
 }
 
 export function generateCryptoPassword(options: PasswordGenOptions): string {
+  if (!Number.isFinite(options.length)) {
+    throw new Error('O comprimento da palavra-passe deve ser um número válido.');
+  }
   const safeLength = Math.min(32, Math.max(8, Math.round(options.length)));
   const pools: string[] = [];
   if (options.includeUpper) pools.push('ABCDEFGHJKLMNPQRSTUVWXYZ');
@@ -450,7 +480,7 @@ export function generateCryptoPassword(options: PasswordGenOptions): string {
   if (options.includeSymbols) pools.push('!@#$%&*?-_+=');
 
   if (pools.length === 0) {
-    pools.push('abcdefghijkmnopqrstuvwxyz', 'ABCDEFGHJKLMNPQRSTUVWXYZ', '23456789');
+    throw new Error('Seleciona pelo menos um conjunto de caracteres para gerar a palavra-passe.');
   }
 
   const chars: string[] = [];
@@ -470,6 +500,9 @@ export function generateCryptoPassword(options: PasswordGenOptions): string {
 }
 
 export function generateCryptoPassphrase(options: PassphraseGenOptions): string {
+  if (!Number.isFinite(options.wordCount)) {
+    throw new Error('O número de palavras da frase-passe deve ser um número válido.');
+  }
   const safeWords = Math.min(7, Math.max(3, Math.round(options.wordCount)));
   const picked: string[] = [];
   const usedIndices = new Set<number>();
